@@ -7,7 +7,7 @@ HumanLayer was bought by Factory and is shutting down its hosted service. The pr
 | | humanlayer.com | Ours |
 |---|---|---|
 | App | app.humanlayer.com | https://humanlayer.littlebigthings.co |
-| Admin (members, invites) | cloud.humanlayer.com | https://humanlayer-admin.littlebigthings.co |
+| Admin (members, invites, integrations) | cloud.humanlayer.com | https://humanlayer-admin.littlebigthings.co |
 | Sign-in | Any method | Google, with your @littlebigthings.co account |
 | Desktop app | Yes | Not yet. Use the web app. |
 | Command-line tool | `humanlayer` | `lbt-humanlayer` |
@@ -71,7 +71,7 @@ Then start a task as usual. Each task gets its own worktree and branch, so the a
 ## What's different or not working yet
 
 - **No desktop app.** The web app is the only client for now.
-- **Pull request status doesn't show.** The GitHub connection isn't set up yet. Pushing branches from your Mac works as normal.
+- **GitHub is connected** for the little-big-things organization, so you can pick repositories and create tasks from GitHub issues. Pull request status is new for us; tell Tim if it looks wrong.
 - **Slack, Linear and Jira integrations are off.**
 - **Welcome emails don't send.** Invites are sent by our login provider and should arrive, but we haven't tested that yet. If an invite doesn't show up, tell Tim.
 - **We run it ourselves.** There's no vendor support. If something breaks, post in Slack and tag Tim.

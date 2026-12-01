@@ -13,8 +13,10 @@ Verified on our deployment (staging and production, upstream release 0.203.0):
 - Server-side titles and summaries through OpenRouter
 - Deploys from GitHub on push, with a separate branch per environment
 - Scheduled Postgres volume backups
+- A GitHub App connected to the organization, listing its repositories
+- Sending email through Resend from our own domain
 
-Not set up or not tested here: the desktop apps, a real GitHub App (pull request status), Slack/Linear/Jira, Stripe billing, Resend onboarding email, restoring from a backup.
+Not set up or not tested here: the desktop apps, Slack/Linear/Jira, Stripe billing, the onboarding email campaign, restoring from a backup. Pull request status depends on the GitHub App and has not been exercised yet.
 
 ## What you need
 
@@ -299,6 +301,62 @@ humanlayer-darwin-arm64 daemon launch
 
 Do not use the "Copy start command" button in the app; it gives the stock command.
 
+### 12. GitHub App (optional)
+
+Needed for pull request status and creating tasks from GitHub issues. Until you set it up, keep the placeholder values from step 8.
+
+Create a GitHub App under your organization (Settings → Developer settings → GitHub Apps):
+
+| Field | Value |
+|---|---|
+| Homepage URL | `https://<base>.<domain>` |
+| Setup URL (under "Post installation") | `https://<base>-api.<domain>/integrations/github/callback` |
+| Redirect on update | ticked |
+| Webhook URL | `https://<base>-api.<domain>/webhooks/github` |
+| Webhook secret | a long random string |
+| Callback / Redirect URI | leave empty |
+
+The return address goes in **Setup URL**, not "Callback URL". Upstream's `secrets.md` calls it a callback URL, but the server's handler expects GitHub's post-install redirect, which carries `installation_id`.
+
+On the **Permissions & events** tab:
+
+- Repository permissions: Contents, Issues and Pull requests (read and write); Metadata, Checks and Commit statuses (read).
+- Events: Pull request, Pull request review, Pull request review comment, Pull request review thread, Check run, Status.
+
+Generate a private key under **Credentials → Key pairs** (not on the General tab, and not the "Client secrets" tab; the client secret is not used). GitHub issues a PKCS#1 key, and the server needs PKCS#8:
+
+```bash
+openssl pkcs8 -topk8 -nocrypt -in downloaded.private-key.pem -out github-app-pkcs8.pem
+```
+
+Set on the `api` service: `GITHUB_APP_ID`, `GITHUB_APP_CLIENT_ID`, `GITHUB_APP_SLUG` (the name in the app's URL), `GITHUB_APP_WEBHOOK_SECRET`, and `GITHUB_APP_PRIVATE_KEY` (the full PKCS#8 PEM text).
+
+To check the key and see what GitHub thinks the app can do, sign an app JWT with it and call `GET https://api.github.com/app` and `GET https://api.github.com/app/installations`. An app with no permissions set reports `"permissions": {}`.
+
+**Connect it** from the admin app, not the main app: `https://<base>-admin.<domain>/settings` → Integrations → GitHub → Connect GitHub. One connection covers the whole organization.
+
+Install the app through that flow, not from GitHub directly. If the app is installed on GitHub first, the server records the installation as "unclaimed" and nothing ties it to your organization. To claim an existing installation:
+
+```bash
+humanlayer api integrations github create-install-url     # prints a link with a one-time state
+```
+
+Open the link while signed in to GitHub as an organization owner. If GitHub does not send you back to the Setup URL (it may not when nothing about the installation changes), request the Setup URL yourself with the installation ID and that state:
+
+```
+https://<base>-api.<domain>/integrations/github/callback?installation_id=<id>&setup_action=install&state=<state>
+```
+
+It redirects to `/settings?github=connected` on success. `humanlayer api integrations github get-status` should then report `connected`.
+
+### 13. Email through Resend (optional)
+
+Used for access-request notifications and the onboarding campaign. Invitation and sign-in emails come from WorkOS and do not need it.
+
+- Verify your sending domain in Resend, then set `RESEND_API_KEY` and `RESEND_FROM_EMAIL` (an address on that domain).
+- Set `RESEND_PRODUCT_USERS_SEGMENT_ID` to a segment made for this purpose. The server registers each new organization creator as a Resend contact even when `ONBOARDING_CAMPAIGN_ENABLED=false`.
+- The onboarding templates in upstream's Pulumi reference are HumanLayer's own copy. Rewrite them before turning the campaign on.
+
 ## Deploying from GitHub
 
 Connect `api`, `sync`, `jobs`, `app` and `admin` to your fork. We run two Railway environments in one project, each with its own database, volumes, bucket and secrets:
@@ -321,3 +379,11 @@ When you duplicate an environment, give the copy fresh values for `POSTGRES_PASS
 - A new production WorkOS environment has no sign-in methods enabled.
 - The daemon clones over whatever protocol the project's repository address uses. An SSH address fails on a machine set up for HTTPS.
 - The daemon writes worktrees under `~/.humanlayer` even when `HUMANLAYER_RIPTIDE_HOME` is set; only its login is isolated.
+- Integrations (GitHub, Slack, Linear, Jira) are configured in the admin app's settings page. The main app's settings has no Integrations section.
+- The GitHub return address is the app's Setup URL, not its OAuth callback URL.
+- GitHub's private key download is under Credentials → Key pairs, and some browsers with content blocking do not save it. Try another browser if no `.pem` appears.
+- A GitHub App installed before it is connected from the admin app ends up "unclaimed". See step 12.
+- In the admin app, "Continue to GitHub" did nothing for us in two browsers even though the server returned the link. We did not find the cause. The CLI command in step 12 is the workaround.
+- When a GitHub database write fails, the API logs the values it tried to write, including a GitHub installation token. Tokens last an hour; limit who can read your logs.
+- Two GitHub webhooks arriving together can log a duplicate-key error on `github_integrations`. The installation is still recorded once; the error is harmless.
+- A new Railway environment is named `production` by default. Rename the first one if it is really your staging.

@@ -20,7 +20,15 @@
 	@html not path /assets/*
 	header @html Cache-Control "no-cache"
 
+	# Desktop builds made with selfhost/build-desktop.sh check here for updates.
+	# 204 means "no update", so unsigned builds never try to update themselves.
+	handle /desktop-updates/* {
+		respond 204
+	}
+
 	# Single-page app: unknown paths serve index.html.
-	try_files {path} /index.html
-	file_server
+	handle {
+		try_files {path} /index.html
+		file_server
+	}
 }

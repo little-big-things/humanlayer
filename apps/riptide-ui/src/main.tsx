@@ -26,6 +26,7 @@ import { initializeSentry } from '@/integrations/sentry/sentry'
 import { installFileDropNavigationGuard } from '@/lib/file-drop-navigation-guard'
 import { createHorizontalTabHistory } from '@/lib/horizontal-tab-history'
 import { logger } from '@/lib/logger'
+import { captureOAuthBootState } from '@/lib/oauth-handback'
 import { migrateArtifactViewMode } from '@/lib/preferences'
 import { shouldRetryQuery } from '@/lib/query-retry'
 import { isDesktop } from '@/lib/utils'
@@ -46,6 +47,9 @@ if (devstackId) {
 		)}`
 	}
 }
+
+// Record an OAuth hand-back and restore a cold-start code verifier before AuthKit initializes.
+captureOAuthBootState()
 
 // Run localStorage migrations before React renders
 migrateArtifactViewMode()

@@ -29,3 +29,4 @@ export {
 	irToSorts,
 } from './sync-query-helpers.ts'
 export { createTrackedFetchClient } from './tracked-fetch.ts'
+export { SyncAccessMonitor, type SyncAccessSnapshot } from './sync-access-monitor.ts'

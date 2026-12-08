@@ -1,4 +1,5 @@
 import { DEGRADE_ERROR_THRESHOLD, RECOVERY_SUCCESS_THRESHOLD } from './constants.ts'
+import { SyncAccessMonitor } from './sync-access-monitor.ts'
 
 /** Minimal logger interface — avoids coupling to @humanlayer/logger transports. */
 interface TrackerLogger {
@@ -44,6 +45,8 @@ export class CollectionHealthTracker {
 	private readonly logger: TrackerLogger
 	private cachedModes: Record<string, SyncMode> | null = null
 	private cachedOffline: string[] = []
+	/** Auth rejections, missing tokens, and unanswered requests, which this tracker's modes ignore. */
+	readonly access = new SyncAccessMonitor()
 
 	constructor(opts: {
 		collections: string[]

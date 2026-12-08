@@ -10,6 +10,7 @@ import { MinimalistTryBanner } from '@/components/MinimalistTryBanner'
 import { NetworkOfflineBanner } from '@/components/NetworkOfflineBanner'
 import { ProjectSidebarV2 } from '@/components/project-sidebar/ProjectSidebarV2'
 import { WiredSidebarTaskTree } from '@/components/sidebar-task-tree/WiredSidebarTaskTree'
+import { SyncAccessNotice } from '@/components/SyncAccessNotice'
 import { SyncOfflineBanner } from '@/components/SyncOfflineBanner'
 import { ViewportFileDropOverlay } from '@/components/ViewportFileDropOverlay'
 import { useFocusStore } from '@/hooks/stores/focusStore'
@@ -30,6 +31,7 @@ function AppLayout() {
 	if (minimalist)
 		return (
 			<MinimalistAppShell>
+				<SyncAccessNotice />
 				<Outlet />
 			</MinimalistAppShell>
 		)
@@ -92,6 +94,7 @@ function StandardAppLayout() {
 				<ViewportFileDropOverlay />
 				<NetworkOfflineBanner />
 				<SyncOfflineBanner />
+				<SyncAccessNotice />
 				<Outlet />
 			</div>
 		)
@@ -103,6 +106,7 @@ function StandardAppLayout() {
 			<ViewportFileDropOverlay />
 			<NetworkOfflineBanner />
 			<SyncOfflineBanner />
+			<SyncAccessNotice />
 			<BillingBannerRail />
 			<MinimalistTryBanner />
 			<AppShell

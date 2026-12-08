@@ -30,7 +30,16 @@ export function handleDeepLinkUrl(
 	try {
 		const url = new URL(urlString)
 		if (url.host === 'oauth' && url.pathname === '/callback') {
-			if (url.searchParams.has('code')) window.location.href = `/callback?${url.searchParams.toString()}`
+			if (url.searchParams.has('code')) {
+				window.location.href = `/callback?${url.searchParams.toString()}`
+			} else if (url.searchParams.has('error')) {
+				// The browser handed back a refusal (wrong account, cancelled). Show it on the sign-in page.
+				const params = new URLSearchParams()
+				params.set('error', url.searchParams.get('error') ?? '')
+				const description = url.searchParams.get('error_description')
+				if (description) params.set('error_description', description)
+				window.location.href = `/auth/signin?${params.toString()}`
+			}
 			return
 		}
 		if (url.host === 'focus') return

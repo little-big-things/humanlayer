@@ -91,4 +91,39 @@ describe('handleDeepLinkUrl', () => {
 		expect(navigate).not.toHaveBeenCalled()
 		expect(openNavigationDeepLink).not.toHaveBeenCalled()
 	})
+
+	describe('OAuth hand-backs', () => {
+		const originalLocation = window.location
+		function stubLocation() {
+			const location = { href: 'tauri://localhost/auth/signin' }
+			Object.defineProperty(window, 'location', { value: location, writable: true, configurable: true })
+			return location
+		}
+		function restoreLocation() {
+			Object.defineProperty(window, 'location', { value: originalLocation, writable: true, configurable: true })
+		}
+
+		test('reloads into /callback when the browser hands back a code', () => {
+			const location = stubLocation()
+			try {
+				handleDeepLinkUrl('humanlayer-lbt://oauth/callback?code=abc&state=xyz', vi.fn() as never)
+				expect(location.href).toBe('/callback?code=abc&state=xyz')
+			} finally {
+				restoreLocation()
+			}
+		})
+
+		test('shows a refused sign-in on the sign-in page', () => {
+			const location = stubLocation()
+			try {
+				handleDeepLinkUrl(
+					'humanlayer-lbt://oauth/callback?error=access_denied&error_description=User%20not%20allowed',
+					vi.fn() as never,
+				)
+				expect(location.href).toBe('/auth/signin?error=access_denied&error_description=User+not+allowed')
+			} finally {
+				restoreLocation()
+			}
+		})
+	})
 })

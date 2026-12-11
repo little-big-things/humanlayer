@@ -48,6 +48,11 @@ describe('desktop sign-in hand-back', () => {
 		expect(sessionStorage.getItem(VERIFIER_KEY)).toBeNull()
 	})
 
+	test('a code HumanLayer did not ask for (invitation) is not a failed sign-in', () => {
+		captureOAuthBootState('?code=from-invite')
+		expect(getOAuthBootState().hadCode).toBe(false)
+	})
+
 	test('a pending sign-in expires after 15 minutes', () => {
 		sessionStorage.setItem(VERIFIER_KEY, 'verifier-1')
 		const startedAt = 1_000_000

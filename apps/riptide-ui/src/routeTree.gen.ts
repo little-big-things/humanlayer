@@ -42,6 +42,7 @@ import { Route as SettingsUpdatesRouteImport } from './routes/settings/updates'
 import { Route as SettingsUsersRouteImport } from './routes/settings/users'
 import { Route as AppArchiveSessionsRouteImport } from './routes/_app/archive/sessions'
 import { Route as AppArchiveTasksRouteImport } from './routes/_app/archive/tasks'
+import { Route as AppAuthCallbackRouteImport } from './routes/_app/auth/callback'
 import { Route as AppAuthSigninRouteImport } from './routes/_app/auth/signin'
 import { Route as AppAuthSignoutRouteImport } from './routes/_app/auth/signout'
 import { Route as AppContextShardsIndexRouteImport } from './routes/_app/context-shards/index'
@@ -220,6 +221,11 @@ const AppArchiveTasksRoute = AppArchiveTasksRouteImport.update({
   path: '/tasks',
   getParentRoute: () => AppArchiveRouteRoute,
 } as any)
+const AppAuthCallbackRoute = AppAuthCallbackRouteImport.update({
+  id: '/auth/callback',
+  path: '/auth/callback',
+  getParentRoute: () => AppRouteRoute,
+} as any)
 const AppAuthSigninRoute = AppAuthSigninRouteImport.update({
   id: '/auth/signin',
   path: '/auth/signin',
@@ -317,6 +323,7 @@ export interface FileRoutesByFullPath {
   '/settings/': typeof SettingsIndexRoute
   '/archive/sessions': typeof AppArchiveSessionsRoute
   '/archive/tasks': typeof AppArchiveTasksRoute
+  '/auth/callback': typeof AppAuthCallbackRoute
   '/auth/signin': typeof AppAuthSigninRoute
   '/auth/signout': typeof AppAuthSignoutRoute
   '/sessions/$sessionId': typeof AppSessionsSessionIdRoute
@@ -361,6 +368,7 @@ export interface FileRoutesByTo {
   '/settings': typeof SettingsIndexRoute
   '/archive/sessions': typeof AppArchiveSessionsRoute
   '/archive/tasks': typeof AppArchiveTasksRoute
+  '/auth/callback': typeof AppAuthCallbackRoute
   '/auth/signin': typeof AppAuthSigninRoute
   '/auth/signout': typeof AppAuthSignoutRoute
   '/sessions/$sessionId': typeof AppSessionsSessionIdRoute
@@ -409,6 +417,7 @@ export interface FileRoutesById {
   '/settings/': typeof SettingsIndexRoute
   '/_app/archive/sessions': typeof AppArchiveSessionsRoute
   '/_app/archive/tasks': typeof AppArchiveTasksRoute
+  '/_app/auth/callback': typeof AppAuthCallbackRoute
   '/_app/auth/signin': typeof AppAuthSigninRoute
   '/_app/auth/signout': typeof AppAuthSignoutRoute
   '/_app/sessions/$sessionId': typeof AppSessionsSessionIdRoute
@@ -457,6 +466,7 @@ export interface FileRouteTypes {
     | '/settings/'
     | '/archive/sessions'
     | '/archive/tasks'
+    | '/auth/callback'
     | '/auth/signin'
     | '/auth/signout'
     | '/sessions/$sessionId'
@@ -501,6 +511,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/archive/sessions'
     | '/archive/tasks'
+    | '/auth/callback'
     | '/auth/signin'
     | '/auth/signout'
     | '/sessions/$sessionId'
@@ -548,6 +559,7 @@ export interface FileRouteTypes {
     | '/settings/'
     | '/_app/archive/sessions'
     | '/_app/archive/tasks'
+    | '/_app/auth/callback'
     | '/_app/auth/signin'
     | '/_app/auth/signout'
     | '/_app/sessions/$sessionId'
@@ -804,6 +816,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppArchiveTasksRouteImport
       parentRoute: typeof AppArchiveRouteRoute
     }
+    '/_app/auth/callback': {
+      id: '/_app/auth/callback'
+      path: '/auth/callback'
+      fullPath: '/auth/callback'
+      preLoaderRoute: typeof AppAuthCallbackRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
     '/_app/auth/signin': {
       id: '/_app/auth/signin'
       path: '/auth/signin'
@@ -942,6 +961,7 @@ interface AppRouteRouteChildren {
   AppBoardRoute: typeof AppBoardRoute
   AppPullRequestsRoute: typeof AppPullRequestsRoute
   AppIndexRoute: typeof AppIndexRoute
+  AppAuthCallbackRoute: typeof AppAuthCallbackRoute
   AppAuthSigninRoute: typeof AppAuthSigninRoute
   AppAuthSignoutRoute: typeof AppAuthSignoutRoute
   AppContextShardsIndexRoute: typeof AppContextShardsIndexRoute
@@ -957,6 +977,7 @@ const AppRouteRouteChildren: AppRouteRouteChildren = {
   AppBoardRoute: AppBoardRoute,
   AppPullRequestsRoute: AppPullRequestsRoute,
   AppIndexRoute: AppIndexRoute,
+  AppAuthCallbackRoute: AppAuthCallbackRoute,
   AppAuthSigninRoute: AppAuthSigninRoute,
   AppAuthSignoutRoute: AppAuthSignoutRoute,
   AppContextShardsIndexRoute: AppContextShardsIndexRoute,

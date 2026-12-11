@@ -76,20 +76,25 @@ let bootState: OAuthBootState = { hadCode: false, error: null, errorDescription:
  */
 export function captureOAuthBootState(search = window.location.search): OAuthBootState {
 	const params = new URLSearchParams(search)
-	bootState = {
-		hadCode: params.has('code'),
-		error: params.get('error'),
-		errorDescription: params.get('error_description'),
-	}
-	if (bootState.hadCode) {
+	let hadCode = false
+	if (params.has('code')) {
 		try {
 			if (!sessionStorage.getItem(AUTHKIT_CODE_VERIFIER_KEY)) {
 				const pending = readPendingSignIn()
 				if (pending) sessionStorage.setItem(AUTHKIT_CODE_VERIFIER_KEY, pending.codeVerifier)
 			}
+			// A code without a verifier is one HumanLayer did not ask for (for example, from
+			// accepting an invitation). AuthKit cannot exchange it, and that is not a failed
+			// sign-in, so the sign-in page starts a fresh one instead of showing an error.
+			hadCode = sessionStorage.getItem(AUTHKIT_CODE_VERIFIER_KEY) !== null
 		} catch {
-			// ignore
+			hadCode = true
 		}
+	}
+	bootState = {
+		hadCode,
+		error: params.get('error'),
+		errorDescription: params.get('error_description'),
 	}
 	return bootState
 }

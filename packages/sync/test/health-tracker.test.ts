@@ -353,4 +353,13 @@ describe('CollectionHealthTracker', () => {
 			expect(calls).toEqual([])
 		})
 	})
+
+	describe('access', () => {
+		test('a query-backed load counts as loaded and clears a rejected sign-in', () => {
+			const tracker = new CollectionHealthTracker({ collections: ['tasks'] })
+			tracker.access.recordRejected()
+			tracker.recordQuerySuccess('tasks')
+			expect(tracker.access.getSnapshot()).toMatchObject({ hasLoaded: true, rejectedSince: null })
+		})
+	})
 })

@@ -188,6 +188,8 @@ export class CollectionHealthTracker {
 	 * Record a query sync success for the named collection.
 	 */
 	recordQuerySuccess(name: string): void {
+		// A query-backed load means the user's work reached the page, whichever transport carried it.
+		this.access.recordSuccess()
 		const state = this.getState(name)
 		const wasOffline = this.isOffline(name)
 		state.queryOffline = false

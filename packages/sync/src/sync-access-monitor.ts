@@ -7,7 +7,7 @@
  * records them for the UI to surface.
  */
 export type SyncAccessSnapshot = {
-	/** True once any Electric request has succeeded since the page loaded. Never resets. */
+	/** True once any sync load (Electric or query-backed) has succeeded since the page loaded. Never resets. */
 	readonly hasLoaded: boolean
 	/** When the server started rejecting the token (401/403), or null. Cleared by any success. */
 	readonly rejectedSince: number | null

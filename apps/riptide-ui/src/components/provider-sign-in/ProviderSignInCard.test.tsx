@@ -71,9 +71,7 @@ describe('ProviderSignInCard', () => {
 
 	test('blocks sign-in on a host whose CLI daemon cannot run it and points to daemon settings', () => {
 		const { onOpenDaemonSettings } = renderCard(null, { state: 'outdated', daemonVersion: '0.31.173-dev.0' })
-		expect(
-			screen.getByText('Update the HumanLayer CLI from 0.31.173-dev.0 to 0.31.183 or later.'),
-		).toBeInTheDocument()
+		expect(screen.getByText('Update the Reef CLI from 0.31.173-dev.0 to 0.31.183 or later.')).toBeInTheDocument()
 		expect(screen.getByRole('button', { name: 'Sign in to Claude' })).toBeDisabled()
 		fireEvent.click(screen.getByRole('button', { name: 'Open host settings' }))
 		expect(onOpenDaemonSettings).toHaveBeenCalledOnce()

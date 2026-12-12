@@ -19,21 +19,21 @@ type Problem = 'rejected' | 'no-token' | 'no-answer' | 'offline'
 const COPY: Record<Problem, { title: string; body: string; detail?: string }> = {
 	rejected: {
 		title: 'Could not load your work',
-		body: "HumanLayer's server didn't accept your sign-in. Sign in again to continue.",
+		body: "Reef's server didn't accept your sign-in. Sign in again to continue.",
 		detail: 'The sync server refused the access token.',
 	},
 	'no-token': {
 		title: 'Could not load your work',
-		body: 'HumanLayer could not get an access token for your sign-in. Sign in again to continue.',
+		body: 'Reef could not get an access token for your sign-in. Sign in again to continue.',
 		detail: 'No access token was available.',
 	},
 	'no-answer': {
 		title: 'Could not load your work',
-		body: "HumanLayer's server hasn't answered in 15 seconds. Still retrying.",
+		body: "Reef's server hasn't answered in 15 seconds. Still retrying.",
 	},
 	offline: {
-		title: 'Could not reach HumanLayer',
-		body: 'Check your connection. HumanLayer keeps retrying.',
+		title: 'Could not reach Reef',
+		body: 'Check your connection. Reef keeps retrying.',
 	},
 }
 

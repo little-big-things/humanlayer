@@ -83,7 +83,7 @@ export function captureOAuthBootState(search = window.location.search): OAuthBoo
 				const pending = readPendingSignIn()
 				if (pending) sessionStorage.setItem(AUTHKIT_CODE_VERIFIER_KEY, pending.codeVerifier)
 			}
-			// A code without a verifier is one HumanLayer did not ask for (for example, from
+			// A code without a verifier is one Reef did not ask for (for example, from
 			// accepting an invitation). AuthKit cannot exchange it, and that is not a failed
 			// sign-in, so the sign-in page starts a fresh one instead of showing an error.
 			hadCode = sessionStorage.getItem(AUTHKIT_CODE_VERIFIER_KEY) !== null

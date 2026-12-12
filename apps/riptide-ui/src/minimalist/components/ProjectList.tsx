@@ -142,7 +142,7 @@ function ProjectSection({
 	)
 }
 
-/** A HumanLayer project, including one whose workspace is still loading; the rest group by directory. */
+/** A Reef project, including one whose workspace is still loading; the rest group by directory. */
 function isProject(group: ProjectGroup): boolean {
 	return group.projectId !== null || group.key.startsWith('workspace:')
 }

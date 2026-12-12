@@ -114,7 +114,7 @@ export function Footer() {
 			>
 				{buildConfig.devstackId
 					? `${buildDisplayLabel()}${desktopHost ? ` [${desktopHost}]` : ''}`
-					: `HumanLayer ${buildDisplayLabel()}`}
+					: `Reef ${buildDisplayLabel()}`}
 				{!buildConfig.devstackId && appVersion ? ` ${appVersion}` : ''}
 				<BillingFooterIndicators />
 				{isSyncing && (

@@ -36,7 +36,7 @@ export function Sidebar() {
 	return (
 		<aside className="sidebar" aria-label="Projects and tasks">
 			<div className="brand">
-				HumanLayer
+				Reef
 				<span className="sp" />
 				<span className="ic">
 					<button type="button" title="Search" aria-label="Search" onClick={() => setSearchOpen(true)}>

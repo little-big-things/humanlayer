@@ -49,11 +49,10 @@ const PlaceholderRows: FC = () => (
 
 const finePrintFor = (orgName: string | null) =>
 	orgName === null ? (
-		<>Installs the HumanLayer GitHub App. Opens in your browser.</>
+		<>Installs the Reef GitHub App. Opens in your browser.</>
 	) : (
 		<>
-			Installs the HumanLayer GitHub App for <span className="text-foreground">{orgName}</span>. Opens in your
-			browser.
+			Installs the Reef GitHub App for <span className="text-foreground">{orgName}</span>. Opens in your browser.
 		</>
 	)
 

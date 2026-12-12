@@ -30,12 +30,10 @@ export function getProbeFailureSummary(agent: CodingAgent, failureReason: ProbeF
 		return `${agent === 'claude' ? 'Claude' : 'Codex'} needs you to sign in.`
 	}
 	if (failureReason === 'not_found') {
-		return agent === 'claude'
-			? 'Claude was not found on this device.'
-			: 'HumanLayer CLI was not found in your shell.'
+		return agent === 'claude' ? 'Claude was not found on this device.' : 'Reef CLI was not found in your shell.'
 	}
 	if (failureReason === 'unsupported_version') {
-		return `${agent === 'claude' ? 'Claude' : 'HumanLayer CLI'} needs to be updated.`
+		return `${agent === 'claude' ? 'Claude' : 'Reef CLI'} needs to be updated.`
 	}
 	if (failureReason === 'timed_out') {
 		return `${agent === 'claude' ? 'Claude' : 'Codex'} took too long to respond.`

@@ -14,8 +14,8 @@ import { logoutCommand } from './commands/logout'
 import { BUILD_VERSION, type EnvironmentName, resolveEnvironmentConfig } from './lib/macros'
 
 const program = new Command()
-	.name('humanlayer')
-	.description('HumanLayer CLI — manage daemons and authentication')
+	.name('reef')
+	.description('Reef CLI — manage daemons and authentication')
 	.version(BUILD_VERSION, '-v, --version', 'Display CLI version')
 	.option('--beta', 'Use the beta environment (default until prod is available)')
 	.option('--dev', 'Use the dev environment')

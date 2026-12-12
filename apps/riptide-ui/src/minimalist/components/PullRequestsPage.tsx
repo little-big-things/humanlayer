@@ -20,7 +20,7 @@ const STATE_ORDER = { open: 0, merged: 1, closed: 2 } as const
 
 /**
  * Every pull request your recent tasks opened, newest work first, with the
- * task's PR detail beside it. PRs HumanLayer never saw are not listed.
+ * task's PR detail beside it. PRs Reef never saw are not listed.
  */
 const SCOPES: Array<{ value: 'open' | 'all'; label: string }> = [
 	{ value: 'open', label: 'Open' },

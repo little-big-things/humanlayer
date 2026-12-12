@@ -71,9 +71,7 @@ export function LauncherWorkflowControlWired({
 			</DropdownMenuTrigger>
 			<DropdownMenuContent align="start" className="w-80">
 				<DropdownMenuLabel className="font-mono text-[10px] font-normal uppercase tracking-wider text-muted-foreground">
-					{presentation.value === 'task-size'
-						? 'How big is this task?'
-						: 'How should HumanLayer run this task?'}
+					{presentation.value === 'task-size' ? 'How big is this task?' : 'How should Reef run this task?'}
 				</DropdownMenuLabel>
 				<DropdownMenuRadioGroup value={selectedChoice} onValueChange={select}>
 					{options.map((option) => (

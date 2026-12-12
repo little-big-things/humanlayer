@@ -27,7 +27,7 @@ const config: ChartConfig = {
 const chartLabelSchema = z.string()
 
 /**
- * HumanLayer commits per repository over the window — ranked horizontal bars,
+ * Reef commits per repository over the window — ranked horizontal bars,
  * deliberately NOT a time series: "where is agent usage concentrated" is a
  * comparison question, and bars rank repos at a glance where stacked bands'
  * middle positions wobble with their neighbours.
@@ -61,7 +61,7 @@ export function AgentCommitsByRepoCard({ className, range }: AgentCommitsByRepoC
 	return (
 		<MetricCardShell
 			className={className}
-			title="HumanLayer commits per repo"
+			title="Reef commits per repo"
 			question="Where is agent usage concentrated?"
 			startDate={data?.startDate}
 			endDate={data?.endDate}

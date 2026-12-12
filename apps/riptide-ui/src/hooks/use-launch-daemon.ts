@@ -67,8 +67,7 @@ const HOST_ONLINE_TIMEOUT_LINE = `Host did not report online within ${HOST_ONLIN
 const HOST_ONLINE_TIMEOUT_MESSAGE = `Could not start the daemon. This host did not come online within ${HOST_ONLINE_TIMEOUT_SECONDS} seconds. Relaunch the daemon to try again.`
 const LOCAL_DAEMON_DISABLED_MESSAGE =
 	'Could not start the daemon. The local daemon is turned off. Turn it on in Settings -> Hosts -> Advanced.'
-const STOP_UNRESPONSIVE_DAEMON_MESSAGE =
-	'Could not stop the unresponsive daemon. Quit and reopen HumanLayer to restart it.'
+const STOP_UNRESPONSIVE_DAEMON_MESSAGE = 'Could not stop the unresponsive daemon. Quit and reopen Reef to restart it.'
 
 export function createInitialLaunchDaemonState(): LaunchDaemonState {
 	return {

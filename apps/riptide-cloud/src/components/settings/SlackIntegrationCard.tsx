@@ -498,9 +498,9 @@ export function SlackIntegrationCard() {
 						<DialogHeader>
 							<DialogTitle>How Slack automations work</DialogTitle>
 							<DialogDescription>
-								A Slack automation sends selected HumanLayer events for selected users to one Slack
-								channel. Create separate automations when different channels need different events or
-								user filters.
+								A Slack automation sends selected Reef events for selected users to one Slack channel.
+								Create separate automations when different channels need different events or user
+								filters.
 							</DialogDescription>
 						</DialogHeader>
 						<div className="overflow-hidden rounded-lg border bg-muted/20">
@@ -850,7 +850,7 @@ export function SlackIntegrationCard() {
 								{slackChannelsEmpty && (
 									<p className="text-xs text-muted-foreground">
 										No channels found. Confirm the Slack app has channels:read/groups:read scopes,
-										then invite the HumanLayer app to private channels with /invite and refresh.
+										then invite the Reef app to private channels with /invite and refresh.
 									</p>
 								)}
 								{slackChannelsErrored && (

@@ -20,5 +20,5 @@ export function providerSignInStatusLabel(request: ProviderSignInRequest | null)
 
 export function hostBlockedMessage(host: Exclude<ProviderSignInHost, { state: 'ready' }>): string {
 	if (host.state === 'offline') return 'Start the daemon on this host to sign in from here.'
-	return `Update the HumanLayer CLI from ${host.daemonVersion} to ${DAEMON_CAPABILITY_CLI_VERSIONS.providerLogin} or later.`
+	return `Update the Reef CLI from ${host.daemonVersion} to ${DAEMON_CAPABILITY_CLI_VERSIONS.providerLogin} or later.`
 }

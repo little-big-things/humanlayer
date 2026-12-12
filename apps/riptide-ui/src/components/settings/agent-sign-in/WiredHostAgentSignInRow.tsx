@@ -14,7 +14,7 @@ export function WiredHostAgentSignInRow({ hostId, provider }: { hostId: string; 
 	return (
 		<SignInAgentRow name={AGENT_LABELS[provider]}>
 			<SignInRowStatus
-				label={providerSignInStatusLabel(request) ?? 'No sign-in from HumanLayer'}
+				label={providerSignInStatusLabel(request) ?? 'No sign-in from Reef'}
 				tone={signInStatusTone(request, isSignedIn)}
 			>
 				{request?.status === 'succeeded' && request.accountLabel ? (

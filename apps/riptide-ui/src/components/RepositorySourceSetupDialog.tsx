@@ -312,7 +312,7 @@ export function RepositorySourceSetupForm({
 					<FolderGit2 className="size-4" /> Set up repositories on {hostName}
 				</DialogTitle>
 				<DialogDescription>
-					HumanLayer creates separate worktrees for this task. Choose where Git data should come from on this
+					Reef creates separate worktrees for this task. Choose where Git data should come from on this
 					machine.
 				</DialogDescription>
 			</DialogHeader>

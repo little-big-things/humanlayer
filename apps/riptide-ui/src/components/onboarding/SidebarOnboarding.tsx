@@ -121,9 +121,7 @@ export function SidebarOnboarding({ onCreateTask, onCreateWorkflowTask }: Sideba
 					>
 						<DialogHeader>
 							<DialogTitle>Get set up</DialogTitle>
-							<DialogDescription>
-								Check this device and finish the first steps in HumanLayer.
-							</DialogDescription>
+							<DialogDescription>Check this device and finish the first steps in Reef.</DialogDescription>
 						</DialogHeader>
 						<OnboardingChecklist
 							onCreateTask={(projectId) => {

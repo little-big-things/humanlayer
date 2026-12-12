@@ -79,7 +79,7 @@ export const GitHubPushCard: FC<GitHubPushCardProps> = ({
 				</div>
 				<p className="text-xs text-muted-foreground">
 					{needsConnection
-						? 'Connect GitHub to create pull requests and manage them from HumanLayer.'
+						? 'Connect GitHub to create pull requests and manage them from Reef.'
 						: `${checksQueued(state.checkCount)}Failing checks can be sent to the agent from the GitHub tab.`}
 				</p>
 				{needsConnection ? (

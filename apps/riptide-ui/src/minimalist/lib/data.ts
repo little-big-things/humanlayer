@@ -27,7 +27,7 @@ import { useRiptideApi } from '@/orpc/client'
 import { projectsV2ListQuery } from '@/queries/projects-v2'
 
 /** What starts a daemon in the foreground on a host; the offline and no-hosts states offer it. */
-export const DAEMON_START_COMMAND = 'npx @humanlayer/cli daemon launch'
+export const DAEMON_START_COMMAND = 'reef daemon launch'
 
 export type TaskRow = {
 	task: Task

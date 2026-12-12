@@ -40,7 +40,7 @@ function initialSigninError(): SigninError | null {
 		// A code arrived, but AuthKit ended without a user: the code exchange failed.
 		return {
 			title: 'Could not finish signing in',
-			body: 'The browser sign-in worked, but HumanLayer could not complete it. Start sign-in again.',
+			body: 'The browser sign-in worked, but Reef could not complete it. Start sign-in again.',
 			detail: 'The sign-in code could not be exchanged.',
 			action: 'Sign in again',
 		}
@@ -120,7 +120,7 @@ function SigninPage() {
 			setError({
 				title: 'Could not open sign-in',
 				body: shouldUseSystemBrowser
-					? 'HumanLayer could not open your browser. Try again.'
+					? 'Reef could not open your browser. Try again.'
 					: 'The sign-in page did not load. Check your connection and try again.',
 				action: 'Try again',
 			})
@@ -175,14 +175,14 @@ function SigninPage() {
 					<>
 						<SyncGridAnimation variant="snake" speed={120} className="mx-auto w-8 text-primary" />
 						<p className="mt-4">Finish signing in in your browser</p>
-						<p className="mt-1 text-sm text-muted-foreground">HumanLayer opens again when you're done.</p>
+						<p className="mt-1 text-sm text-muted-foreground">Reef opens again when you're done.</p>
 						<Button variant="secondary" className="mt-4" type="button" onClick={handleTryAgain}>
 							Open browser again
 						</Button>
 						{stillWaiting && (
 							<p className="mt-4 border-t border-border pt-3 text-xs text-muted-foreground">
-								Signed in but HumanLayer didn't open? Check your browser for a prompt to open
-								HumanLayer, or open the browser again to start over.
+								Signed in but Reef didn't open? Check your browser for a prompt to open Reef, or open
+								the browser again to start over.
 							</p>
 						)}
 					</>

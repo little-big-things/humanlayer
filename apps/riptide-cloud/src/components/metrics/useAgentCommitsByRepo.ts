@@ -5,7 +5,7 @@ import { useRiptideApi } from '@/api/client'
 import type { MetricsRange } from './range'
 
 /**
- * Per-repo HumanLayer commit counts backing AgentCommitsByRepoCard.
+ * Per-repo Reef commit counts backing AgentCommitsByRepoCard.
  * Takes no filters: the endpoint refuses them (models can't narrow commits at
  * all, and the page scopes agent/repo filters to the scatter).
  */

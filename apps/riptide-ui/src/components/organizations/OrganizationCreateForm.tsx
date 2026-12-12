@@ -64,7 +64,7 @@ export function OrganizationCreateForm() {
 					const cloudOrigin = getCloudOrigin()
 					const manage = cloudOrigin
 						? ` Manage invitations at ${cloudOrigin}/admin/invitations`
-						: ' Manage invitations in HumanLayer Cloud.'
+						: ' Manage invitations in Reef admin.'
 					toast.warning(
 						`Organization created, but ${result.failedInvites.length} invite(s) failed.${manage}`,
 						{ duration: 8000 },

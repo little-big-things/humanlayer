@@ -63,7 +63,7 @@ function SessionDeepLinkPage() {
 						speed={120}
 						className="w-12 mx-auto text-muted-foreground mb-4"
 					/>
-					<h2 className="font-mono uppercase tracking-wider mb-2">Opening in HumanLayer...</h2>
+					<h2 className="font-mono uppercase tracking-wider mb-2">Opening in Reef...</h2>
 					<p className="text-sm text-muted-foreground">
 						If the app doesn't open, you'll be redirected to view this session's task in the browser.
 					</p>
@@ -82,7 +82,7 @@ function SessionDeepLinkPage() {
 						This session may not exist or may be in a different organization.
 					</p>
 					<Button variant="outline" asChild>
-						<Link to="/install">Install HumanLayer</Link>
+						<Link to="/install">Install Reef</Link>
 					</Button>
 				</Card>
 			</div>

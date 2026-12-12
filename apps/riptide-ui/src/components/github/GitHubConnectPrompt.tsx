@@ -35,7 +35,7 @@ interface GitHubConnectCopy {
 const COPY: Record<GitHubConnectReason, GitHubConnectCopy> = {
 	not_connected: {
 		title: 'Connect GitHub to create and manage pull requests',
-		admin: 'Installs the HumanLayer GitHub App. Opens in your browser.',
+		admin: 'Installs the Reef GitHub App. Opens in your browser.',
 		member: 'Only organization admins can connect GitHub.',
 		action: 'Connect GitHub',
 		settingsLink: true,
@@ -48,8 +48,8 @@ const COPY: Record<GitHubConnectReason, GitHubConnectCopy> = {
 		settingsLink: true,
 	},
 	repositories_without_app: {
-		title: 'HumanLayer was not granted access to this repository',
-		titlePlural: 'HumanLayer was not granted access to these repositories',
+		title: 'Reef was not granted access to this repository',
+		titlePlural: 'Reef was not granted access to these repositories',
 		admin: 'Grant the GitHub App access to see pull requests here.',
 		member: 'Ask an admin to grant the GitHub App access to see pull requests here.',
 		action: 'Open settings',

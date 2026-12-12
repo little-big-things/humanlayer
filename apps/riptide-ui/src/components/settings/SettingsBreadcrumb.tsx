@@ -29,7 +29,7 @@ export function SettingsBreadcrumb({ pathname }: { pathname: string }) {
 			>
 				<BreadcrumbItem className="shrink-0">
 					<BreadcrumbLink asChild className="cursor-pointer">
-						<Link to="/sessions">HumanLayer</Link>
+						<Link to="/sessions">Reef</Link>
 					</BreadcrumbLink>
 				</BreadcrumbItem>
 				<BreadcrumbSeparator />

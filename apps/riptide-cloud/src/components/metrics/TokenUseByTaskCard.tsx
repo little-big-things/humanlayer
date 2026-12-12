@@ -716,7 +716,7 @@ function TasksLens({
 
 								{/* The row's own page, in this tab. NOT /deep/tasks/$id:
 								    that route tries the desktop app first and flashes an
-								    "Opening in HumanLayer…" card, which is wrong for a
+								    "Opening in Reef…" card, which is wrong for a
 								    click inside the web app. See TaskLink. */}
 								<TaskLink
 									taskId={row.taskId}

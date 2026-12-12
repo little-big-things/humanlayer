@@ -19,7 +19,7 @@ export const GitHubPermissionPrompt: FC<GitHubPermissionPromptProps> = ({ isAdmi
 					<p className="text-sm font-medium">GitHub needs the Checks permission</p>
 					<p className="text-xs text-muted-foreground">
 						{isAdmin
-							? 'The HumanLayer GitHub App was installed with insufficient scopes - re-install the app to allow access to PR check statuses.'
+							? 'The Reef GitHub App was installed with insufficient scopes - re-install the app to allow access to PR check statuses.'
 							: 'Ask your admin to reinstall the github integration to approve the new scopes.'}
 					</p>
 					{isAdmin ? (

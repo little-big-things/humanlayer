@@ -58,7 +58,7 @@ export function WiredUserAvatar({ userId, size }: { userId: string; size?: numbe
 }
 
 /**
- * A comment's author: their avatar and name. The agent's comments stack the HumanLayer logo on the
+ * A comment's author: their avatar and name. The agent's comments stack the Reef logo on the
  * person it works for, and read as "Ada Lovelace's agent".
  */
 export function Byline({ name, src, agent, size = 18 }: CommentPerson & { size?: number }) {

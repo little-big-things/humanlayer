@@ -83,7 +83,7 @@ export function PersonalAccessTokensSettingsSection() {
 				<div>
 					<h3 className="text-sm font-semibold text-foreground">Create a personal access token</h3>
 					<p className="text-sm text-muted-foreground">
-						Use a PAT for HumanLayer automation. The secret is shown only once.
+						Use a PAT for Reef automation. The secret is shown only once.
 					</p>
 				</div>
 				<form onSubmit={submitCreate} className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_10rem_auto]">

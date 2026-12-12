@@ -36,7 +36,7 @@ export function DynamicDocumentTitle() {
 	)
 
 	const resourceName = isArtifactDetail ? artifactData?.[0]?.fileName : isTaskDetail ? taskData?.[0]?.name : null
-	const defaultTitle = import.meta.env.VITE_PUBLIC_DEVSTACK_ID || 'HumanLayer Cloud'
+	const defaultTitle = import.meta.env.VITE_PUBLIC_DEVSTACK_ID || 'Reef admin'
 
 	return <title>{formatDocumentTitle(resourceName, defaultTitle)}</title>
 }

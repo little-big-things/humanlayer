@@ -1,5 +1,5 @@
 /**
- * Pure derivations behind the "HumanLayer commits per repo" card: bar
+ * Pure derivations behind the "Reef commits per repo" card: bar
  * ordering, tier totals, and repo-label shortening. Kept free of
  * React/recharts so every display decision is unit-testable.
  */
@@ -9,13 +9,13 @@ import type { RiptideApiOutputs } from '@humanlayer/riptide-api-contract/contrac
 /** One repo's window totals, split by attribution tier — derived from the contract (see KpiUserRow). */
 export type RepoCommitCounts = RiptideApiOutputs['metrics']['agentCommitsByRepo']['data'][number]
 
-/** Total HumanLayer commits for a repo — the two tiers are disjoint, so they sum. */
+/** Total Reef commits for a repo — the two tiers are disjoint, so they sum. */
 export function repoTotal(row: RepoCommitCounts): number {
 	return row.confirmedCount + row.inferredCount
 }
 
 /**
- * Bars ordered by total HumanLayer commits, descending. Ties break on repo
+ * Bars ordered by total Reef commits, descending. Ties break on repo
  * name ascending so the ordering is stable across refetches — recharts
  * animates row swaps, and a Map-insertion-ordered tie would make bars
  * shuffle on every poll for no reason.

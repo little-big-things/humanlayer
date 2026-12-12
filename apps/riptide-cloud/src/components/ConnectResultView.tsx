@@ -62,7 +62,7 @@ function copyFor(provider: ConnectResultProvider, status: ConnectResultStatus): 
  * card, lucide icon, uppercase mono heading, full-width buttons).
  *
  * Both buttons always render. `client` decides which one leads — in position and in variant:
- * a desktop-initiated flow leads with "Back to HumanLayer", everything else leads with
+ * a desktop-initiated flow leads with "Back to Reef", everything else leads with
  * "Back to settings".
  */
 export function ConnectResultView(props: {
@@ -82,7 +82,7 @@ export function ConnectResultView(props: {
 			className="w-full uppercase tracking-wider"
 			onClick={onBackToApp}
 		>
-			Back to HumanLayer
+			Back to Reef
 		</Button>
 	)
 	const backToSettings = (

@@ -19,7 +19,7 @@ export const Footer: FC = () => {
 			<footer className="flex-none border-t border-border bg-background">
 				<div className="flex items-center justify-between px-4 py-2">
 					<div className="flex items-center gap-2 text-xs text-muted-foreground font-mono uppercase tracking-wider">
-						HumanLayer Cloud
+						Reef admin
 						<BillingFooterIndicators />
 						{isSyncing && (
 							<SyncGridAnimation

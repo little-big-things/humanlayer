@@ -42,7 +42,7 @@ export function AgentAvatarStack({
 			<Avatar className={cn('shrink-0 border border-border bg-background', avatarClassName)}>
 				<AvatarImage
 					src={humanlayerLogo}
-					alt="HumanLayer agent"
+					alt="Reef agent"
 					className="absolute inset-0 object-cover"
 				/>
 				<AvatarFallback className="text-[8px]">HL</AvatarFallback>

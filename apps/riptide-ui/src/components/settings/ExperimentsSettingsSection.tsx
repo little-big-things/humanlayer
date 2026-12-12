@@ -144,7 +144,7 @@ export function ExperimentsSettingsSection() {
 			)}
 			<SectionHeading>GA</SectionHeading>
 			<SettingRow
-				label="HumanLayer Library Researcher"
+				label="Reef Library Researcher"
 				description="HumanLayer-managed context-efficient dependency & library search tool that delegates to a cloud-based agentic workflow."
 			>
 				<TooltipProvider>

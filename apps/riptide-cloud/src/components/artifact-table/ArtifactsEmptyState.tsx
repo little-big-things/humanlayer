@@ -8,7 +8,7 @@ export const ArtifactsEmptyState: FC = () => {
 			<FileText className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
 			<h3 className="font-mono uppercase tracking-wider mb-2">No Artifacts</h3>
 			<p className="text-sm text-muted-foreground max-w-sm mx-auto">
-				Artifacts will appear here when you create files in your HumanLayer sessions.
+				Artifacts will appear here when you create files in your Reef sessions.
 			</p>
 		</Card>
 	)

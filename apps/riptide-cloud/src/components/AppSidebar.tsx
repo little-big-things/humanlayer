@@ -55,7 +55,7 @@ export function AppSidebar() {
 		<Sidebar>
 			<SidebarContent>
 				<SidebarGroup>
-					<SidebarGroupLabel className="uppercase">HumanLayer Cloud</SidebarGroupLabel>
+					<SidebarGroupLabel className="uppercase">Reef admin</SidebarGroupLabel>
 					<SidebarGroupContent>
 						<SidebarMenu>
 							{items.map((item) => {

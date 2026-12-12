@@ -8,7 +8,7 @@ export type SessionCodingAgent = CodingAgent
 
 /**
  * Resolve the user-facing label for a session's coding agent:
- * - `claude` → "Claude Code" (HumanLayer UI / Agent SDK)
+ * - `claude` → "Claude Code" (Reef UI / Agent SDK)
  * - `codelayer` + `codex` → "Codex"
  * - other `codelayer` sessions → "CodeLayer (<provider>)" when known, else "CodeLayer"
  * - `pi` → "pi" (the pi-humanlayer extension)

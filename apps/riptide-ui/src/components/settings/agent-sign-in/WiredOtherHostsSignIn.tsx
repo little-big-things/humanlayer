@@ -47,7 +47,7 @@ export function WiredOtherHostsSignIn() {
 					{localHostId === null ? 'Hosts' : 'Other hosts'} · {otherHosts.length}
 				</h2>
 				<p className="text-xs text-muted-foreground">
-					HumanLayer shows sign-ins started here. It cannot check these hosts yet.
+					Reef shows sign-ins started here. It cannot check these hosts yet.
 				</p>
 			</div>
 			<div className="space-y-4">

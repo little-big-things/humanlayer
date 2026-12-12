@@ -82,7 +82,7 @@ export function GeneralSettingsPage() {
 			<SettingsGroup title="Notifications">
 				<SettingRow
 					label="Sound"
-					description="Play a sound when a session finishes or needs you, or someone comments on your work, while HumanLayer is in the background"
+					description="Play a sound when a session finishes or needs you, or someone comments on your work, while Reef is in the background"
 					htmlFor="notification-sounds"
 				>
 					<Toggle id="notification-sounds" label="Sound" checked={sounds} onChange={setSounds} />
@@ -126,7 +126,7 @@ function DesktopNotificationsRow() {
 			label="Desktop notifications"
 			description={
 				denied
-					? 'Blocked. Allow notifications for HumanLayer in your system or browser settings.'
+					? 'Blocked. Allow notifications for Reef in your system or browser settings.'
 					: 'When a session needs approval, finishes or fails, or someone comments on your work. Click one to open it.'
 			}
 			htmlFor="os-notifications"

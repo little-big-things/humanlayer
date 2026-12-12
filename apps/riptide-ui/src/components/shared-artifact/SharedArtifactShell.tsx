@@ -42,7 +42,7 @@ export function SharedArtifactShell({
 					{action}
 					{user ? (
 						<Button variant="outline" size="sm" onClick={() => void navigate({ to: '/' })}>
-							Open HumanLayer
+							Open Reef
 						</Button>
 					) : (
 						<Button variant="outline" size="sm" onClick={handleSignIn}>

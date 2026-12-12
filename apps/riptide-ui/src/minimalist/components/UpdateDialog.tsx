@@ -14,7 +14,7 @@ function statusLine(state: ReturnType<typeof useSafeUpdate>, isDownloading: bool
 	const count = state.affectedSessionCount
 	if (count > 0)
 		return `Updating stops ${count} active ${count === 1 ? 'session' : 'sessions'} on this computer. Finish your work first, or choose Later.`
-	return 'HumanLayer restarts after it updates.'
+	return 'Reef restarts after it updates.'
 }
 
 function errorLine(state: ReturnType<typeof useSafeUpdate>): string | null {

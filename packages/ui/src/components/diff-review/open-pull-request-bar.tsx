@@ -54,7 +54,7 @@ function ConnectGitHubMessage({ demoted, onOpen }: Pick<OpenPullRequestConnectBa
 			>
 				Connect GitHub
 			</Button>
-			<span>to create pull requests and manage them from HumanLayer</span>
+			<span>to create pull requests and manage them from Reef</span>
 		</span>
 	)
 }

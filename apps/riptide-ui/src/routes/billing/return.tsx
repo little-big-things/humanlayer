@@ -40,7 +40,7 @@ function BillingReturnPage() {
 						speed={120}
 						className="mx-auto mb-4 w-12 text-muted-foreground"
 					/>
-					<h2 className="mb-2 font-mono uppercase tracking-wider">Opening in HumanLayer…</h2>
+					<h2 className="mb-2 font-mono uppercase tracking-wider">Opening in Reef…</h2>
 					<p className="text-sm text-muted-foreground">
 						If the app does not open, you will be redirected to billing in the browser.
 					</p>

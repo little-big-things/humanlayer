@@ -88,7 +88,7 @@ export function AgentFailureDetails({
 							}}
 						>
 							<input
-								aria-label={`${agent === 'claude' ? 'Claude' : 'HumanLayer CLI'} executable path`}
+								aria-label={`${agent === 'claude' ? 'Claude' : 'Reef CLI'} executable path`}
 								className="min-w-0 flex-1 border-b bg-transparent px-1 py-2 font-mono text-xs outline-none focus:border-primary"
 								placeholder={
 									agent === 'claude' ? '/absolute/path/to/claude' : '/absolute/path/to/humanlayer'

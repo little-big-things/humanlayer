@@ -21,7 +21,7 @@ function UpdateToast({ version, critical }: { version: string; critical: boolean
 		announced.add(version)
 		if (critical) setUpdateModalOpen(true)
 		else
-			showToast(`HumanLayer ${version} is ready to install`, {
+			showToast(`Reef ${version} is ready to install`, {
 				label: 'View',
 				run: () => setUpdateModalOpen(true),
 			})

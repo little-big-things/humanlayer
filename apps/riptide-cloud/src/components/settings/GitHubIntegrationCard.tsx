@@ -56,7 +56,7 @@ const callbackMessage = (result: GitHubCallbackResult) => {
 			return {
 				title: 'Action required',
 				description:
-					'GitHub did not return the organization claim. Ask a HumanLayer admin to generate a new install link.',
+					'GitHub did not return the organization claim. Ask a Reef admin to generate a new install link.',
 				tone: 'warning',
 			}
 		case 'invalid_link':
@@ -68,7 +68,7 @@ const callbackMessage = (result: GitHubCallbackResult) => {
 		case 'conflict':
 			return {
 				title: 'Installation already connected',
-				description: 'This GitHub installation belongs to another HumanLayer organization.',
+				description: 'This GitHub installation belongs to another Reef organization.',
 				tone: 'warning',
 			}
 		case 'unavailable':
@@ -174,7 +174,7 @@ export function GitHubIntegrationCard({
 							<Link2 className="mr-2 size-4" /> Connect GitHub
 						</Button>
 						<span className="text-xs text-muted-foreground">
-							installs the HumanLayer GitHub App · you choose the repositories
+							installs the Reef GitHub App · you choose the repositories
 						</span>
 					</div>
 				</div>
@@ -203,7 +203,7 @@ export function GitHubIntegrationCard({
 							<div>
 								<p className="font-medium">Issues and pull requests</p>
 								<p className="text-muted-foreground">
-									Read ticket context and add HumanLayer links in later workflows.
+									Read ticket context and add Reef links in later workflows.
 								</p>
 							</div>
 						</div>

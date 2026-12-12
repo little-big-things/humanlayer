@@ -1,4 +1,4 @@
-export const PRODUCT_NAME = 'HumanLayer'
+export const PRODUCT_NAME = 'Reef'
 
 export function formatDocumentTitle({
 	resourceName,

@@ -14,7 +14,7 @@ export const SessionsEmptyState: FC<SessionsEmptyStateProps> = ({ onCreateSessio
 
 				<div className="text-sm text-muted-foreground mb-8 space-y-4">
 					<p>Use Claude Code or Codex to solve hard problems in complex codebases.</p>
-					<p>Authenticate Codex with the HumanLayer CLI before starting your first Codex session.</p>
+					<p>Authenticate Codex with the Reef CLI before starting your first Codex session.</p>
 					<p>Create a session to get started.</p>
 				</div>
 

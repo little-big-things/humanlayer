@@ -101,7 +101,7 @@ export function OptionalFeaturesSection() {
 						disabled={orgSettingsQuery.isLoading || updateOrgSettingsMutation.isPending}
 						className="mt-0.5"
 					/>
-					<Label className="text-sm font-medium">HumanLayer Library Researcher</Label>
+					<Label className="text-sm font-medium">Reef Library Researcher</Label>
 					<p className="text-sm text-muted-foreground">
 						HumanLayer-managed context-efficient dependency &amp; library search tool that delegates to a
 						cloud-based agentic workflow.
@@ -197,7 +197,7 @@ export function OptionalFeaturesSection() {
 							<Label className="text-sm font-medium">Pull request tracking</Label>
 							<p className="text-sm text-muted-foreground">
 								Adds cost per merged pull request to Advanced metrics, for branches your sessions
-								committed on. Needs commit tracking on and the HumanLayer GitHub App installed.{' '}
+								committed on. Needs commit tracking on and the Reef GitHub App installed.{' '}
 								<Tooltip>
 									<TooltipTrigger asChild>
 										<button
@@ -208,9 +208,9 @@ export function OptionalFeaturesSection() {
 										</button>
 									</TooltipTrigger>
 									<TooltipContent className="max-w-xs">
-										Nothing beyond commit tracking leaves a member's machine. HumanLayer reads the
-										pull request's number, title, state, author, and timestamps from GitHub and
-										matches its branch to the sessions whose commits are on it.
+										Nothing beyond commit tracking leaves a member's machine. Reef reads the pull
+										request's number, title, state, author, and timestamps from GitHub and matches
+										its branch to the sessions whose commits are on it.
 									</TooltipContent>
 								</Tooltip>
 							</p>

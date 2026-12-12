@@ -517,10 +517,8 @@ function TaskDiffUpdateRequired() {
 			className="flex min-h-0 flex-1 flex-col items-center justify-center gap-1 px-6 text-center text-sm text-muted-foreground"
 			role="status"
 		>
-			<span className="text-foreground">Update HumanLayer to see these changes</span>
-			<span>
-				This task&apos;s host runs an older daemon. Update HumanLayer on that host and the diff appears here.
-			</span>
+			<span className="text-foreground">Update Reef to see these changes</span>
+			<span>This task&apos;s host runs an older daemon. Update Reef on that host and the diff appears here.</span>
 		</div>
 	)
 }

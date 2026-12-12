@@ -84,7 +84,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 		<div
 			className={`app ${!ui.sidebarOpen && !inSettings ? 'sidebar-closed' : ''}`}
 			role="group"
-			aria-label="HumanLayer"
+			aria-label="Reef"
 			tabIndex={-1}
 		>
 			{ui.sidebarOpen && !inSettings ? <Sidebar /> : null}

@@ -20,7 +20,7 @@ export async function openExternal(url: string): Promise<void> {
  */
 export function openCloudUrl(url: string | undefined): void {
 	if (!url) {
-		toast.error('Could not open HumanLayer Cloud', {
+		toast.error('Could not open Reef admin', {
 			description: 'This build has no cloud address. Set VITE_PUBLIC_CLOUD_ORIGIN and rebuild.',
 		})
 		return

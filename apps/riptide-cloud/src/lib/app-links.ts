@@ -9,7 +9,7 @@ import { env } from '@/env'
  * reader on an artifact table rather than on the task.
  *
  * Deliberately NOT the `/deep/tasks/$taskId` route: that one fires the desktop
- * protocol, shows an "Opening in HumanLayer…" card for two seconds, and then
+ * protocol, shows an "Opening in Reef…" card for two seconds, and then
  * falls back to the artifacts page anyway. That is the right behaviour for a
  * link pasted into Slack and the wrong one for a click inside a web app.
  */

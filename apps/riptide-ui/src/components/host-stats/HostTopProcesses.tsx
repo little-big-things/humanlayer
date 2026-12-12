@@ -114,9 +114,7 @@ export function HostTopProcesses({
 								<TableCell className={cn(CELL_CLASS, 'max-w-0 truncate')}>
 									{group.name}
 									{group.startedByDaemon && (
-										<span className="ml-2 text-[10px] text-[var(--terminal-accent)]">
-											HumanLayer
-										</span>
+										<span className="ml-2 text-[10px] text-[var(--terminal-accent)]">Reef</span>
 									)}
 								</TableCell>
 								<TableCell className={cn(CELL_CLASS, 'w-16 text-right text-muted-foreground')}>

@@ -17,7 +17,7 @@ export const GitHubRepositoriesWithoutAppNote: FC<GitHubRepositoriesWithoutAppNo
 		className="flex flex-wrap items-center gap-1 px-1 pb-2 text-[10px] text-muted-foreground"
 		data-testid="github-repositories-without-app"
 	>
-		<span className="min-w-0 truncate">HumanLayer was not granted access to {repositories.join(', ')}</span>
+		<span className="min-w-0 truncate">Reef was not granted access to {repositories.join(', ')}</span>
 		{isAdmin ? (
 			<>
 				<span aria-hidden>·</span>

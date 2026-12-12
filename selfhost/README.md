@@ -16,7 +16,7 @@ Verified on our deployment (staging and production, upstream release 0.203.0):
 - A GitHub App connected to the organization, listing its repositories
 - Sending email through Resend from our own domain
 
-Not set up or not tested here: the desktop apps, Slack/Linear/Jira, Stripe billing, the onboarding email campaign, restoring from a backup. Pull request status depends on the GitHub App and has not been exercised yet.
+Not set up or not tested here: the Electron desktop app, Slack/Linear/Jira, Stripe billing, the onboarding email campaign, restoring from a backup. Pull request status depends on the GitHub App and has not been exercised yet.
 
 ## What you need
 
@@ -180,7 +180,8 @@ Use a dedicated WorkOS environment per deployment.
 
   It can be set with `PUT https://api.workos.com/user_management/jwt_template` and a body of `{"content": "<template>"}`.
 - **Redirect URIs:** `https://<base>.<domain>/auth/callback`, `https://<base>.<domain>` and `https://<base>-admin.<domain>/auth/callback`.
-- **CORS origins:** `https://<base>.<domain>` and `https://<base>-admin.<domain>`.
+- **CORS origins:** `https://<base>.<domain>` and `https://<base>-admin.<domain>`. For the desktop app, also `tauri://localhost`: the app's web view calls WorkOS directly from that origin, and without it sign-in and token refresh fail silently, leaving the app on a loading screen.
+- **Desktop redirect URI** (desktop app only): `<scheme>://oauth/callback`, matching `DEEP_LINK_SCHEME` in `build-desktop.sh`.
 - **Sign-in methods:** a new production environment has every method off except SSO. Turn on what you want. Google in production needs your own Google OAuth client; a Google Workspace "Internal" client limits sign-in to your domain.
 - **Webhook** (optional): `https://<base>-api.<domain>/webhooks/workos` for `organization_membership.*`, with its secret in `WORKOS_WEBHOOK_SECRET`.
 

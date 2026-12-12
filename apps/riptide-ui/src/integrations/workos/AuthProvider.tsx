@@ -9,6 +9,7 @@ import { toast } from 'sonner'
 import { setElectronSentryIdentity } from '@/integrations/electron/sentry-identity'
 import { isPublicBrowserRoute, isSharedArtifactRoute } from '@/lib/auth-routing'
 import { logger } from '@/lib/logger'
+import { forgetPendingDesktopSignIn } from '@/lib/oauth-handback'
 import { isElectron, isTauri } from '@/lib/utils'
 import { useRiptideApi } from '@/orpc/client'
 import { captureAuthReturnToState, consumeAuthReturnTo, storeAuthReturnTo } from '@/utils/auth-route-state'
@@ -189,6 +190,7 @@ export const AuthProvider: FC<PropsWithChildren<{}>> = ({ children }) => {
 			devMode={true}
 			onRedirectCallback={({ user }) => {
 				logger.info('Auth callback - user:', user)
+				forgetPendingDesktopSignIn()
 				toast.success(`Welcome${user.firstName ? `, ${user.firstName}` : '!'}`)
 
 				const returnTo = consumeAuthReturnTo()

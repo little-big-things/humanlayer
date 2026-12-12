@@ -11,7 +11,9 @@ interface FetchLogger {
  *
  * - HTTP 5XX responses → recordElectricError (counts toward failover threshold)
  * - HTTP 2XX responses → recordElectricSuccess (counts toward recovery threshold)
+ * - HTTP 401/403 → tracker.access.recordRejected (not an Electric failure, but the user must be told)
  * - Other status codes (1XX, 3XX, 4XX) → ignored (not Electric failures)
+ * - Non-live requests are tracked as pending on tracker.access until they answer
  * - Network errors (fetch threw a TypeError) → recordElectricError
  *
  * A single recorded error does not failover on its own: Electric wraps this fetch in an
@@ -33,14 +35,21 @@ export function createTrackedFetchClient(
 	logger?: FetchLogger,
 ): (input: Request | string | URL, init?: RequestInit) => Promise<Response> {
 	return async (input: Request | string | URL, init?: RequestInit): Promise<Response> => {
+		// Live long-polls hold the connection open by design, so only other requests count as stalled.
+		const requestId = isLiveRequest(input) ? null : tracker.access.requestStarted()
 		try {
 			const response = await fetch(input, init)
 
 			if (response.status >= 500) {
 				logger?.warn({ status: response.status, collectionName }, 'Electric fetch 5XX')
 				tracker.recordElectricError(collectionName)
+			} else if (response.status === 401 || response.status === 403) {
+				// Auth failures do not degrade the collection (query mode would be rejected too),
+				// but the user needs to know the server is refusing their sign-in.
+				tracker.access.recordRejected()
 			} else if (response.ok) {
 				tracker.recordElectricSuccess(collectionName)
+				tracker.access.recordSuccess()
 			}
 
 			return response
@@ -55,6 +64,17 @@ export function createTrackedFetchClient(
 			}
 
 			throw err
+		} finally {
+			if (requestId !== null) tracker.access.requestFinished(requestId)
 		}
+	}
+}
+
+function isLiveRequest(input: Request | string | URL): boolean {
+	const href = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
+	try {
+		return new URL(href, 'http://localhost').searchParams.get('live') === 'true'
+	} catch {
+		return false
 	}
 }

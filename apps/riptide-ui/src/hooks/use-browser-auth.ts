@@ -2,6 +2,7 @@ import { useAuth } from '@workos-inc/authkit-react'
 import { useCallback } from 'react'
 
 import { logger } from '@/lib/logger'
+import { rememberPendingDesktopSignIn } from '@/lib/oauth-handback'
 import { openExternal } from '@/lib/url-opener'
 import { isElectron, isTauri } from '@/lib/utils'
 
@@ -46,6 +47,8 @@ export function useBrowserAuth() {
 			if (shouldUseSystemBrowser()) {
 				try {
 					const url = await getSignInUrl(options)
+					// Keep the code verifier so the browser can hand back even if the app restarts meanwhile.
+					rememberPendingDesktopSignIn()
 					logger.info('[BrowserAuth] Opening sign-in in system browser:', url)
 					await openExternal(url)
 				} catch (error) {
@@ -75,6 +78,7 @@ export function useBrowserAuth() {
 			if (shouldUseSystemBrowser()) {
 				try {
 					const url = await getSignInUrl({ organizationId: options.organizationId })
+					rememberPendingDesktopSignIn()
 					logger.info('[BrowserAuth] Opening org switch in system browser:', url)
 					await openExternal(url)
 				} catch (error) {

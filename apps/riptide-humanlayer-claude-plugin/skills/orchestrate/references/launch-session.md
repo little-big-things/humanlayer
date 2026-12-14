@@ -5,7 +5,7 @@ You need the task ID and an online host. To find a task, see [list-tasks.md](lis
 Check whether the task has a workspace:
 
 ```bash
-humanlayer --dev api tasks list --limit 100 > /tmp/hl-tasks.json
+reef --dev api tasks list --limit 100 > /tmp/hl-tasks.json
 jq -r --arg id "<task id>" '.rows[] | select(.id == $id) | [.workspace_id, .default_working_directory] | @tsv' /tmp/hl-tasks.json
 ```
 
@@ -14,7 +14,7 @@ jq -r --arg id "<task id>" '.rows[] | select(.id == $id) | [.workspace_id, .defa
 When `workspace_id` is set, the server places the session in the task's worktree:
 
 ```bash
-humanlayer --dev api sessions v2 create \
+reef --dev api sessions v2 create \
   --task-id "<task id>" --workspace-id "<workspace id>" \
   --text "<prompt>" --host-id "<host id>" \
   --coding-agent claude --provider anthropic --permissions-mode bypass
@@ -27,7 +27,7 @@ On another host, the session sets up again from the task's pushed branch. Change
 When `workspace_id` is null, launch in the task's working directory. For a task made from a workspace spec, that is the worktree from [launch-task.md](launch-task.md).
 
 ```bash
-humanlayer --dev api sessions launch \
+reef --dev api sessions launch \
   --task-id '"<task id>"' \
   --title '"<title>"' \
   --text "<prompt>" \
@@ -46,7 +46,7 @@ humanlayer --dev api sessions launch \
 A new session starts as `ready_for_launch`. The host picks it up within a few seconds. Check it:
 
 ```bash
-humanlayer --dev api sync sessions --task-id <task id> --limit 10 > /tmp/hl-sessions.json
+reef --dev api sync sessions --task-id <task id> --limit 10 > /tmp/hl-sessions.json
 jq -r '.rows[] | [.id, .status, .working_directory, (.error_message // "")] | @tsv' /tmp/hl-sessions.json
 ```
 

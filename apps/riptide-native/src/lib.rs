@@ -5,6 +5,7 @@ mod daemon;
 mod filescan;
 mod logging;
 mod pty;
+mod product_paths;
 mod sentry;
 mod shell_env;
 mod workspace_setup;
@@ -12,12 +13,7 @@ mod workspace_setup;
 use daemon::DaemonManager;
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
-use std::process::Stdio;
-use std::sync::{
-    atomic::{AtomicBool, Ordering},
-    Mutex,
-};
-use std::time::Duration;
+use std::sync::Mutex;
 use tauri::{Emitter, Manager};
 
 #[cfg(target_os = "macos")]
@@ -50,9 +46,6 @@ fn set_devstack_dock_icon() -> Result<(), String> {
     Ok(())
 }
 
-const CLI_SELF_UPDATE_TIMEOUT: Duration = Duration::from_secs(30);
-static CLI_SELF_UPDATE_STARTED: AtomicBool = AtomicBool::new(false);
-
 #[derive(Debug, Clone, Serialize, Deserialize)]
 struct WindowState {
     width: f64,
@@ -66,8 +59,7 @@ struct WindowState {
 struct PendingDeepLink(Mutex<Option<String>>);
 
 fn get_window_store_path(is_local: bool, is_dev: bool) -> PathBuf {
-    let home = dirs::home_dir().expect("Failed to get home directory");
-    let riptide_dir = home.join(".humanlayer").join("riptide");
+    let riptide_dir = product_paths::reef_home();
 
     // Ensure directory exists
     std::fs::create_dir_all(&riptide_dir).ok();
@@ -432,74 +424,9 @@ fn set_window_theme(window: tauri::WebviewWindow, theme: String) -> Result<(), S
 
 #[tauri::command]
 fn terminal_cli_self_update() -> Result<(), String> {
-    queue_terminal_cli_self_update();
+    // Reef's standalone CLI must never be replaced by the upstream npm package.
+    log::debug!("Reef CLI updates are installed from the Reef release page");
     Ok(())
-}
-
-fn queue_terminal_cli_self_update() {
-    if cfg!(debug_assertions) {
-        log::debug!("Skipping HumanLayer CLI self-update in local source build");
-        return;
-    }
-
-    if CLI_SELF_UPDATE_STARTED.swap(true, Ordering::AcqRel) {
-        log::debug!("HumanLayer CLI self-update already queued; skipping duplicate request");
-        return;
-    }
-
-    tauri::async_runtime::spawn(async {
-        run_terminal_cli_self_update().await;
-    });
-}
-
-async fn run_terminal_cli_self_update() {
-    let child = tokio::process::Command::new("npm")
-        .args(["install", "-g", "@humanlayer/cli@latest"])
-        .stdin(Stdio::null())
-        .stdout(Stdio::null())
-        .stderr(Stdio::null())
-        .spawn();
-
-    let mut child = match child {
-        Ok(child) => child,
-        Err(error) => {
-            log::warn!("Best-effort HumanLayer CLI self-update failed: {}", error);
-            return;
-        }
-    };
-
-    match tokio::time::timeout(CLI_SELF_UPDATE_TIMEOUT, child.wait()).await {
-        Ok(Ok(status)) if status.success() => {}
-        Ok(Ok(status)) => log::warn!(
-            "Best-effort HumanLayer CLI self-update exited with {}",
-            status
-        ),
-        Ok(Err(error)) => log::warn!("Best-effort HumanLayer CLI self-update failed: {}", error),
-        Err(_) => {
-            if let Err(error) = child.start_kill() {
-                log::warn!(
-                    "Best-effort HumanLayer CLI self-update timed out after {:?} and failed to kill child process: {}",
-                    CLI_SELF_UPDATE_TIMEOUT,
-                    error
-                );
-                return;
-            }
-
-            if let Err(error) = child.wait().await {
-                log::warn!(
-                    "Best-effort HumanLayer CLI self-update timed out after {:?} and failed while waiting for child process shutdown: {}",
-                    CLI_SELF_UPDATE_TIMEOUT,
-                    error
-                );
-                return;
-            }
-
-            log::warn!(
-                "Best-effort HumanLayer CLI self-update timed out after {:?}; child process killed",
-                CLI_SELF_UPDATE_TIMEOUT
-            );
-        }
-    }
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]

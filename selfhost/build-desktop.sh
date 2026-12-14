@@ -6,18 +6,18 @@
 #   BASE, DOMAIN          hostname prefix and domain, e.g. "humanlayer" and "example.com"
 #   WORKOS_CLIENT_ID      the WorkOS client ID for that environment
 # Optional env:
-#   APP_NAME              default "HumanLayer Selfhost"
-#   BUNDLE_ID             default "com.example.humanlayer.selfhost"
-#   DEEP_LINK_SCHEME      default "humanlayer-selfhost"; register <scheme>://oauth/callback in WorkOS
+#   APP_NAME              default "Reef"
+#   BUNDLE_ID             default "co.littlebigthings.reef"
+#   DEEP_LINK_SCHEME      default "reef"; register <scheme>://oauth/callback in WorkOS
 #   CHANNEL               prod (default) or beta; picks the daemon's session file and log names
 #
 # Needs Bun, Rust and Xcode command line tools. Output: apps/riptide-native/target/release/bundle.
 set -eu
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 : "${BASE:?}" "${DOMAIN:?}" "${WORKOS_CLIENT_ID:?}"
-APP_NAME=${APP_NAME:-HumanLayer Selfhost}
-BUNDLE_ID=${BUNDLE_ID:-com.example.humanlayer.selfhost}
-DEEP_LINK_SCHEME=${DEEP_LINK_SCHEME:-humanlayer-selfhost}
+APP_NAME=${APP_NAME:-Reef}
+BUNDLE_ID=${BUNDLE_ID:-co.littlebigthings.reef}
+DEEP_LINK_SCHEME=${DEEP_LINK_SCHEME:-reef}
 CHANNEL=${CHANNEL:-prod}
 API="https://$BASE-api.$DOMAIN"; SYNC="https://$BASE-sync.$DOMAIN"
 ADMIN="https://$BASE-admin.$DOMAIN"; APP="https://$BASE.$DOMAIN"
@@ -48,7 +48,7 @@ cat > "$CONF" <<JSON
   "productName": "$APP_NAME",
   "identifier": "$BUNDLE_ID",
   "build": { "beforeBuildCommand": "" },
-  "bundle": { "createUpdaterArtifacts": false, "targets": ["app", "dmg"] },
+  "bundle": { "createUpdaterArtifacts": false, "targets": ["app", "dmg"], "icon": ["icons/reef/icon.icns"] },
   "app": { "windows": [ { "label": "main", "title": "$APP_NAME", "width": 1440, "height": 900, "center": true,
     "minWidth": 800, "minHeight": 600, "zoomHotkeysEnabled": true, "titleBarStyle": "Overlay",
     "transparent": true, "hiddenTitle": true, "dragDropEnabled": true } ] },

@@ -7,11 +7,7 @@ import { resolveWorkOSToken } from '../auth'
 import { getHostId } from '../lib/host-id'
 import type { EnvironmentConfig, EnvironmentName } from '../lib/macros'
 import { createApiORPCClient, createUnauthenticatedApiORPCClient } from '../orpc/client'
-import {
-	isSelfUpdateDisabled,
-	resolveSelfUpdateCapability,
-	type DaemonCredentialSource,
-} from './self-update-capability'
+import { resolveSelfUpdateCapability, type DaemonCredentialSource } from './self-update-capability'
 
 const execFileAsync = promisify(execFile)
 
@@ -22,7 +18,7 @@ interface DaemonLaunchOptions {
 }
 
 export function loginCommandForEnvironment(envName: EnvironmentName): string {
-	return envName === 'prod' ? 'humanlayer login' : `humanlayer --${envName} login`
+	return envName === 'prod' ? 'reef login' : `reef --${envName} login`
 }
 
 export function environmentFlagForEnvironment(envName: EnvironmentName): string | null {
@@ -79,7 +75,7 @@ export async function daemonLaunchCommand(
 			// WorkOS auth → daemon token exchange
 			const session = await resolveWorkOSToken(envName, envConfig)
 
-			// Get host_id (reads/creates ~/.humanlayer/riptide/host_id)
+			// The CLI and embedded daemon share the same Reef host identity.
 			const hostId = await getHostId()
 
 			// Exchange WorkOS token for daemon token
@@ -102,7 +98,8 @@ export async function daemonLaunchCommand(
 		// attribution mints session deep links from the app origin.
 		process.env.RIPTIDE_CLOUD_ORIGIN = envConfig.cloudOrigin
 		process.env.RIPTIDE_APP_ORIGIN = envConfig.appOrigin
-		const selfUpdateDisabled = isSelfUpdateDisabled(options.selfUpdate === false, process.env)
+		// Reef ships standalone binaries, not the upstream npm package. Never replace it via npm.
+		const selfUpdateDisabled = true
 		if (selfUpdateDisabled) {
 			console.log('Self-update is off. Update this daemon by replacing the CLI on the host.')
 		}

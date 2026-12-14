@@ -4,25 +4,11 @@ use std::path::Path;
 /// Migrate config files to expand tilde paths in artifactsRepo
 /// This fixes configs that were written with unexpanded "~" paths
 pub fn migrate_configs_on_boot() {
-    let home = match dirs::home_dir() {
-        Some(h) => h,
-        None => {
-            log::warn!("Could not determine home directory for config migration");
-            return;
-        }
-    };
-
-    // Migrate ~/.humanlayer/riptide/config.json
-    let riptide_config = home.join(".humanlayer").join("riptide").join("config.json");
+    let riptide_config = crate::product_paths::reef_home().join("config.json");
     if let Err(e) = migrate_config_file(&riptide_config) {
         log::warn!("Failed to migrate riptide config: {}", e);
     }
 
-    // Migrate ~/.config/rpi/config.json
-    let rpi_config = home.join(".config").join("rpi").join("config.json");
-    if let Err(e) = migrate_config_file(&rpi_config) {
-        log::warn!("Failed to migrate rpi config: {}", e);
-    }
 }
 
 /// Migrate a single config file by expanding tilde in artifactsRepo

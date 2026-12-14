@@ -50,7 +50,7 @@ git -C <checkout> remote -v | awk '{print $2}' | sort -u | perl -ne 'chomp; if (
 List the projects and pick the ones holding one of those identities:
 
 ```bash
-humanlayer --dev api projects v2 list > /tmp/hl-projects.json
+reef --dev api projects v2 list > /tmp/hl-projects.json
 jq -r '.projects[] | select(.archived | not) | [.id, .name, .private, ([.repositories[].repositoryIdentity] | join(","))] | @tsv' /tmp/hl-projects.json
 ```
 
@@ -61,7 +61,7 @@ jq -r '.projects[] | select(.archived | not) | [.id, .name, .private, ([.reposit
 To create a project for one repository, saving this host's checkout at the same time:
 
 ```bash
-humanlayer --dev api projects v2 create --name "<repo>" --private true \
+reef --dev api projects v2 create --name "<repo>" --private true \
   --repositories '{"remoteUrl":"<remote url>","repositoryIdentity":"<identity>","defaultBranch":"main","default":true,"autoPushBranch":false,"copyGlobs":[".env"]}' \
   --host-id <host id> --repository-paths '{"<identity>":"/absolute/path/to/checkout"}'
 ```
@@ -73,13 +73,13 @@ Take `setupCommand` and `copyGlobs` from the repository's `.humanlayer/workspace
 Check that the host knows where each repository lives:
 
 ```bash
-humanlayer --dev api projects v2 repository-sources get --project-id <project id> --host-id <host id>
+reef --dev api projects v2 repository-sources get --project-id <project id> --host-id <host id>
 ```
 
 Each source is `filesystem` (an existing checkout), `managed_clone`, or `unknown`. If any is `unknown`, save it as a managed clone, and keep the others as they are:
 
 ```bash
-humanlayer --dev api projects v2 repository-sources upsert --project-id <project id> --host-id <host id> \
+reef --dev api projects v2 repository-sources upsert --project-id <project id> --host-id <host id> \
   --sources '{"github.com/<owner>/<repo>":{"kind":"managed_clone"}}'
 ```
 
@@ -92,10 +92,10 @@ Task and workspace IDs must be UUIDv7, and the app uses the same value for both.
 ```bash
 tid=$(bun -e 'console.log(Bun.randomUUIDv7())')
 slug="<slug>"
-humanlayer --dev api projects v2 get --project-id <project id> > /tmp/hl-project.json
+reef --dev api projects v2 get --project-id <project id> > /tmp/hl-project.json
 repos=()
 while IFS= read -r repo; do repos+=("$repo"); done < <(jq -c --arg b "$slug" '.project.repositories[] + {branch: $b}' /tmp/hl-project.json)
-humanlayer --dev api tasks v2 create \
+reef --dev api tasks v2 create \
   --task-id "$tid" --workspace-id "$tid" --project-id <project id> \
   --name "CORE-1234 Short title" --slug "$slug" \
   --repositories "${repos[@]}" \
@@ -114,17 +114,17 @@ humanlayer --dev api tasks v2 create \
 
 ### Check setup
 
-The host makes the worktree at `~/.humanlayer/workspaces/<slug>`, or `<slug>/<repo>` for each repository when the project has several, on branch `<slug>`. The session waits in `waiting_for_workspace` until every repository has a worktree, then starts in the default repository.
+The host makes the worktree at `~/.reef/workspaces/<slug>`, or `<slug>/<repo>` for each repository when the project has several, on branch `<slug>`. The session waits in `waiting_for_workspace` until every repository has a worktree, then starts in the default repository.
 
 ```bash
-humanlayer --dev api project-workspaces get-status --task-id "$tid" > /tmp/hl-setup.json
+reef --dev api project-workspaces get-status --task-id "$tid" > /tmp/hl-setup.json
 jq -r '.materializations[] | .hostName as $h | .repositories[] | [$h, .repository.repositoryIdentity, .status.status, (.status.materialization.path // ""), (.status.error // "" | tostring)] | @tsv' /tmp/hl-setup.json
 ```
 
 `status` reaches `done` when setup finishes. If a repository shows an `error` before it has a worktree, the session waits forever instead of failing. Show the user the error. To try again after fixing it, pass that repository's `status.updatedAt`:
 
 ```bash
-humanlayer --dev api project-workspaces retry-repository-setup --task-id "$tid" --host-id <host id> \
+reef --dev api project-workspaces retry-repository-setup --task-id "$tid" --host-id <host id> \
   --repository-identity <identity> --expected-updated-at <status.updatedAt>
 ```
 
@@ -137,8 +137,8 @@ When no project holds the repository, ask the host to build the worktree from a 
 | Field | Value |
 | --- | --- |
 | `directory` | the repository's checkout on the host, as `~/...` |
-| `workspaceBaseDirectory` | `~/.humanlayer/workspaces/<slug>` |
-| `targetPath` | `pathTemplate` with `{{ TASKSLUG }}` and `{{ REPOBASENAME }}` filled in; default `~/.humanlayer/workspaces/<slug>/<repo folder name>` |
+| `workspaceBaseDirectory` | `~/.reef/workspaces/<slug>` |
+| `targetPath` | `pathTemplate` with `{{ TASKSLUG }}` and `{{ REPOBASENAME }}` filled in; default `~/.reef/workspaces/<slug>/<repo folder name>` |
 | `branch` | `branchTemplate` with `{{ TASKSLUG }}` filled in; default `<slug>` |
 | `sourceRef` | default `origin/main` |
 | `primary` | `true` for exactly one repository, the one sessions start in |
@@ -151,17 +151,17 @@ slug="<slug>"
 spec=$(jq -nc --arg s "$slug" '{
   specVersion: 1,
   directory: "~/repos/<repo>",
-  workspaceBaseDirectory: ("~/.humanlayer/workspaces/" + $s),
+  workspaceBaseDirectory: ("~/.reef/workspaces/" + $s),
   setupBlocksFirstSession: false,
-  repos: [{localPath: ".", targetPath: ("~/.humanlayer/workspaces/" + $s + "/<repo>"),
+  repos: [{localPath: ".", targetPath: ("~/.reef/workspaces/" + $s + "/<repo>"),
            branch: $s, sourceRef: "origin/main", setupCommand: "bun install",
            copyGlobs: [".env"], primary: true}]
 }')
 first=$(jq -nc --arg s "$slug" '{text: "<first prompt>",
-  workingDirectory: ("~/.humanlayer/workspaces/" + $s + "/<repo>"),
+  workingDirectory: ("~/.reef/workspaces/" + $s + "/<repo>"),
   hostId: "<host id>", codingAgent: "claude", provider: "anthropic", model: "opus", permissionsMode: "bypass"}')
-humanlayer --dev api tasks create --id "$tid" --name "CORE-1234 Short title" --slug "$slug" \
-  --default-working-directory "~/.humanlayer/workspaces/$slug/<repo>" \
+reef --dev api tasks create --id "$tid" --name "CORE-1234 Short title" --slug "$slug" \
+  --default-working-directory "~/.reef/workspaces/$slug/<repo>" \
   --workflow-type outline_only --worktree-timing now --setup-status pending \
   --workspace-spec "$spec" --host-id <host id> --first-session "$first" \
   --ticket-provider linear --ticket-id CORE-1234 --ticket-url "<ticket url>"
@@ -175,7 +175,7 @@ humanlayer --dev api tasks create --id "$tid" --name "CORE-1234 Short title" --s
 ## 5. Work in an existing folder (only when the user asks)
 
 ```bash
-humanlayer --dev api tasks create --name "<name>" --slug "<slug>" \
+reef --dev api tasks create --name "<name>" --slug "<slug>" \
   --default-working-directory "/path/to/folder/on/host" --worktree-timing never \
   --ticket-provider linear --ticket-id CORE-1234 --ticket-url "<ticket url>"
 ```

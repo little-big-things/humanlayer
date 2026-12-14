@@ -31,7 +31,7 @@ export function buildDaemonLaunchCommand({
 	const daemonBuildType = resolveDaemonLaunchBuildType({ remoteDaemonBuildType, uiBuildType })
 	const isLocal = daemonBuildType === 'local'
 	const target = getHumanLayerCliTarget(daemonBuildType)
-	const executable = isLocal ? 'bun apps/cli/src/index.ts' : `npx ${target.packageSpecifier}`
+	const executable = isLocal ? 'bun apps/cli/src/index.ts' : target.executable
 	const commandParts = [executable, 'daemon', 'launch']
 
 	if (target.environmentFlag) commandParts.push(target.environmentFlag)

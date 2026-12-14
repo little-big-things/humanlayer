@@ -443,8 +443,7 @@ impl DaemonManager {
     }
 
     fn get_host_id_path() -> PathBuf {
-        let home = dirs::home_dir().expect("Failed to get home directory");
-        let riptide_dir = home.join(".humanlayer").join("riptide");
+        let riptide_dir = crate::product_paths::reef_home();
         match env::var("DEVSTACK_ID")
             .ok()
             .filter(|value| !value.is_empty())
@@ -881,6 +880,13 @@ impl DaemonManager {
                 daemon_env.push((name.to_string(), value));
             }
         }
+
+        // The GUI owns the state root; shell overrides must not split its host identity.
+        daemon_env.retain(|(name, _)| name != "REEF_HOME");
+        daemon_env.push((
+            "REEF_HOME".to_string(),
+            crate::product_paths::reef_home().to_string_lossy().into_owned(),
+        ));
 
         let daemon_stage = compiled_daemon_stage().map_err(&fail_start)?;
         daemon_env.retain(|(name, _)| name != "RIPTIDE_DAEMON_CHANNEL");

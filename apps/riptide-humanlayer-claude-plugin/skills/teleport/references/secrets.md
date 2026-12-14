@@ -11,7 +11,7 @@ Collect paths relative to the repository root:
 1. Project copy files, if the task has a workspace ID. The daemon copies these from the repository source into every new worktree:
 
     ```bash
-    humanlayer api projects v2 get --project-id <project-id> > /tmp/hl-project.json
+    reef api projects v2 get --project-id <project-id> > /tmp/hl-project.json
     jq -r '.project.repositories[] | [.repositoryIdentity, (.copyGlobs | join(" "))] | @tsv' /tmp/hl-project.json
     ```
 
@@ -75,7 +75,7 @@ Where each file goes on the new host:
 
 - No workspace ID: the same relative path inside the clone from step 4.6.
 - Workspace ID with a `filesystem` source: the same relative path inside that checkout.
-- Workspace ID with a `managed_clone` source: the same relative path inside the managed clone, `~/.humanlayer/repos/<repository-identity in lowercase>/.repository/`. Read the exact path from `.status.sourcePath` in `project-workspaces get-status` once setup has run. Each new worktree gets the copy files from there.
+- Workspace ID with a `managed_clone` source: the same relative path inside the managed clone, `~/.reef/repos/<repository-identity in lowercase>/.repository/`. Read the exact path from `.status.sourcePath` in `project-workspaces get-status` once setup has run. Each new worktree gets the copy files from there.
 
 Do not create the managed clone's `.repository` directory yourself. The daemon moves its finished clone into that path, and a directory already there makes the clone fail. If the clone does not exist yet, launch the session first. Once setup shows the worktree path, copy the files into both the managed clone and that worktree.
 

@@ -31,7 +31,7 @@ describe('isArtifactPath - Windows (node:path mocked to win32)', () => {
 	})
 
 	test('matches path in homedir artifacts directory', () => {
-		expect(isArtifactPath(String.raw`C:\Users\dev\.humanlayer\riptide\artifacts\some-uuid\file.md`, cwd)).toBe(true)
+		expect(isArtifactPath(String.raw`C:\Users\dev\.reef\artifacts\some-uuid\file.md`, cwd)).toBe(true)
 	})
 
 	test('rejects path outside artifact directories', () => {

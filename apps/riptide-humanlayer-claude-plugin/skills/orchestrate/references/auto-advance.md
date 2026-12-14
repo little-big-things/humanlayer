@@ -1,6 +1,6 @@
 # Auto-advance between phases
 
-When a session finishes a phase, HumanLayer can start the next phase's session on its own. Each step has its own flag on the task. All default to off.
+When a session finishes a phase, Reef can start the next phase's session on its own. Each step has its own flag on the task. All default to off.
 
 | Flag | After this session finishes | Starts |
 | --- | --- | --- |
@@ -28,14 +28,14 @@ Leave the plan and worktree steps off unless the user asks. They skip the human 
 Add the flags to `tasks v2 create` or `tasks create`:
 
 ```bash
-humanlayer --dev api tasks v2 create ... \
+reef --dev api tasks v2 create ... \
   --auto-advance-questions-to-research true --auto-advance-research-to-design true
 ```
 
 ## Change them on a running task
 
 ```bash
-humanlayer --dev api tasks update --task-id <task id> --auto-advance-implementation-to-pr true
+reef --dev api tasks update --task-id <task id> --auto-advance-implementation-to-pr true
 ```
 
 Read them back from `tasks list` (`auto_advance_*` fields).

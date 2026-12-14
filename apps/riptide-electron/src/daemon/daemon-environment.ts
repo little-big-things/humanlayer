@@ -1,3 +1,4 @@
+import { reefHome } from '@humanlayer/product-config/paths'
 import type { DaemonIdentity } from '@humanlayer/schemas/effect/daemon/identity'
 import type { DaemonStage } from '@humanlayer/schemas/effect/daemon/stage'
 import * as Effect from 'effect/Effect'
@@ -46,6 +47,8 @@ export const buildDaemonEnvironment = Effect.fn('daemon_supervisor.build_environ
 		Effect.catchTag('CliProcessFailure', () => inherited.snapshot),
 	)
 	const environment = mergeDaemonEnvironment(yield* inherited.snapshot, shellEnvironment)
+	// Keep the child on the GUI's state root even when login-shell overrides differ.
+	environment.REEF_HOME = reefHome()
 	const forwardedEnvironment = yield* inherited.snapshot
 	for (const name of forwardedEnvironmentNames) {
 		const value = forwardedEnvironment[name]

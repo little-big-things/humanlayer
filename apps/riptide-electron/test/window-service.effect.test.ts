@@ -77,7 +77,7 @@ describe('Electron configuration', () => {
 				expect(config.cdpEnabled).toBe(false)
 				expect(config.openDevTools).toBe(true)
 				expect(config.logPath).toBe(
-					'/Users/test/.humanlayer/electrondata/beta/logs/electron-beta-2026-07-13T20-10-09-123Z.log',
+					'/Users/test/.reef/electrondata/beta/logs/electron-beta-2026-07-13T20-10-09-123Z.log',
 				)
 			}).pipe(
 				Effect.provide(fakePlatform()),

@@ -7,19 +7,19 @@ import {
 	isHumanLayerCliStage,
 } from './humanlayer-cli'
 
-describe('HumanLayer CLI targets', () => {
+describe('Reef CLI targets', () => {
 	test.each([
-		['prod', '@humanlayer/cli@latest', null],
-		['beta', '@humanlayer/cli@beta', '--beta'],
-		['dev', '@humanlayer/cli@dev', '--dev'],
-		['local', '@humanlayer/cli@dev', '--local'],
-	] as const)('maps %s to its package and environment flag', (stage, packageSpecifier, flag) => {
-		expect(getHumanLayerCliTarget(stage)).toEqual({ packageSpecifier, environmentFlag: flag })
+		['prod', 'reef', null],
+		['beta', 'reef', '--beta'],
+		['dev', 'reef', '--dev'],
+		['local', 'reef', '--local'],
+	] as const)('maps %s to its executable and environment flag', (stage, executable, flag) => {
+		expect(getHumanLayerCliTarget(stage)).toEqual({ executable, environmentFlag: flag })
 	})
 
-	test('builds install and npx commands from the shared package mapping', () => {
-		expect(getHumanLayerCliInstallCommand('beta')).toBe('npm install -g @humanlayer/cli@beta')
-		expect(getHumanLayerCliNpxCommand('dev', 'agents auth')).toBe('npx @humanlayer/cli@dev agents auth')
+	test('installs the fork and preserves the requested environment', () => {
+		expect(getHumanLayerCliInstallCommand('beta')).toBe('bash -o pipefail -c \'curl -fsSL https://github.com/little-big-things/humanlayer/releases/download/cli-v0.40.0-reef.2/install-reef.sh | sh\' && export PATH="$HOME/bin:$PATH"')
+		expect(getHumanLayerCliNpxCommand('dev', 'agents auth')).toBe('reef --dev agents auth')
 	})
 
 	test('recognizes only supported stages', () => {

@@ -2,14 +2,14 @@
 // client and the login are @humanlayer/session-sdk-auth's, as in the pi and opencode plugins;
 // Claude Code keeps its own logins and host id, apart from theirs and the daemon's.
 
-import { homedir } from 'node:os'
 import { join } from 'node:path'
 
+import { reefHome } from '@humanlayer/product-config/paths'
 import { createDeviceLogin, createSessionClient } from '@humanlayer/session-sdk-auth'
 import { type Channel, errorMessage, logLine } from '@humanlayer/session-sdk-base'
 
 function riptideHome(): string {
-	return process.env.HUMANLAYER_RIPTIDE_HOME || join(homedir(), '.humanlayer', 'riptide')
+	return reefHome()
 }
 
 export function pluginDir(): string {

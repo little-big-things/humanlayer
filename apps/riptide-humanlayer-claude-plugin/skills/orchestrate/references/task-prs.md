@@ -1,12 +1,12 @@
 # Find a task's PR
 
-No command lists a task's PRs directly. Ask HumanLayer which repository and branch the task is on, then ask GitHub for that branch's PR.
+No command lists a task's PRs directly. Ask Reef which repository and branch the task is on, then ask GitHub for that branch's PR.
 
 ```bash
-humanlayer --dev api integrations github pull-requests ensure-stream --task-id <task id>
+reef --dev api integrations github pull-requests ensure-stream --task-id <task id>
 ```
 
-This returns `repoFullName`, `branch`, and `hasPullRequest`. `Not Found` means the task has no Git branch HumanLayer can see. When `hasPullRequest` is `true`:
+This returns `repoFullName`, `branch`, and `hasPullRequest`. `Not Found` means the task has no Git branch Reef can see. When `hasPullRequest` is `true`:
 
 ```bash
 gh pr list --repo <repoFullName> --head <branch> --state all --json number,url,state,title
@@ -16,7 +16,7 @@ For every task in a saved task list (see [list-tasks.md](list-tasks.md)):
 
 ```bash
 jq -r '.rows[] | select(.archived | not) | .id' /tmp/hl-tasks.json | while read -r id; do
-  if out=$(humanlayer --dev api integrations github pull-requests ensure-stream --task-id "$id" 2>/dev/null); then
+  if out=$(reef --dev api integrations github pull-requests ensure-stream --task-id "$id" 2>/dev/null); then
     echo "$out" | jq -r --arg id "$id" '[$id, .repoFullName, .branch, .hasPullRequest] | @tsv'
   else
     printf '%s\tno branch\n' "$id"

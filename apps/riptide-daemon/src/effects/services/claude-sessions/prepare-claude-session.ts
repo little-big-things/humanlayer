@@ -389,7 +389,7 @@ export function prepareClaudeRun(input: ExecuteClaudeSessionInput, configuration
 				...configuredRepoContext.additionalDirectories,
 				rpiPluginPath,
 				humanlayerPluginPath,
-				path.join(configuration.homeDirectory, '.humanlayer', 'riptide', 'artifacts'),
+				path.join(reefHome(configuration.homeDirectory, configuration.inheritedEnvironment), 'artifacts'),
 			],
 			systemPromptAdditions,
 			resumeSessionId: input.resumeSessionId,
@@ -423,3 +423,5 @@ export function prepareClaudeRun(input: ExecuteClaudeSessionInput, configuration
 		}
 	})
 }
+
+import { reefHome } from '@humanlayer/product-config/paths'

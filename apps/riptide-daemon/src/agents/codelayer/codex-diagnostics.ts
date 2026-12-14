@@ -2,10 +2,9 @@ import type { CodexDiagnosticsContext, CodexDiagnosticSeverity } from '@humanlay
 import * as NodeLogger from '@humanlayer/logger/node'
 
 import { Sentry } from '@/instrument'
-import { normalizePath } from '@/lib/utils'
 import logger from '@/logger'
 
-const DIAGNOSTICS_LOG_PATH = normalizePath('~/.humanlayer/riptide/logs/codex-provider-logs.jsonl')
+const DIAGNOSTICS_LOG_PATH = join(reefHome(), 'logs', 'codex-provider-logs.jsonl')
 
 const diagnosticsLogger = new NodeLogger.Logger({
 	name: 'codex-diagnostics',
@@ -78,3 +77,6 @@ export function createDaemonCodexDiagnostics(sessionId: string, modelId: string)
 		},
 	}
 }
+import { join } from 'node:path'
+
+import { reefHome } from '@humanlayer/product-config/paths'

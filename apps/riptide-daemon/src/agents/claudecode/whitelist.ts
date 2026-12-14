@@ -1,5 +1,6 @@
-import { homedir } from 'node:os'
 import { isAbsolute, resolve, sep } from 'node:path'
+
+import { reefHome } from '@humanlayer/product-config/paths'
 
 /**
  * Extract file_path from tool input for Read/Write/Edit tools.
@@ -43,14 +44,14 @@ export function isWhitelistedBashCommand(command: string): boolean {
  * Checks:
  * - rpi/ (legacy)
  * - .humanlayer/tasks/ (symlink path)
- * - ~/.humanlayer/riptide/artifacts/ (UUID storage path)
+ * - Reef's artifacts directory (UUID storage path)
  * Handles both absolute and relative paths.
  */
 export function isArtifactPath(rawPath: string, cwd: string): boolean {
 	const filePath = isAbsolute(rawPath) ? rawPath : resolve(cwd, rawPath)
 	const rpiPrefix = resolve(cwd, 'rpi') + sep
 	const humanlayerPrefix = resolve(cwd, '.humanlayer', 'tasks') + sep
-	const artifactStoragePrefix = resolve(homedir(), '.humanlayer', 'riptide', 'artifacts') + sep
+	const artifactStoragePrefix = resolve(reefHome(), 'artifacts') + sep
 	return (
 		filePath.startsWith(rpiPrefix) ||
 		filePath.startsWith(humanlayerPrefix) ||

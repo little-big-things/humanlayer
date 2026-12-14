@@ -64,7 +64,7 @@ describe('getArtifactSubpathPrefixes', () => {
 	test('includes symlink, storage, legacy task slug path, and legacy tasks root when task slug exists', () => {
 		expect(getArtifactSubpathPrefixes('/repo', 'task-uuid', 'eng-123')).toEqual([
 			'/repo/.humanlayer/tasks/eng-123',
-			`${homedir()}/.humanlayer/riptide/artifacts/task-uuid`,
+			`${homedir()}/.reef/artifacts/task-uuid`,
 			'/repo/rpi/tasks/eng-123',
 			'/repo/rpi/tasks',
 			'/repo/rpi',
@@ -73,7 +73,7 @@ describe('getArtifactSubpathPrefixes', () => {
 
 	test('omits slug-specific prefixes when task slug is unavailable', () => {
 		expect(getArtifactSubpathPrefixes('/repo', 'task-uuid', null)).toEqual([
-			`${homedir()}/.humanlayer/riptide/artifacts/task-uuid`,
+			`${homedir()}/.reef/artifacts/task-uuid`,
 			'/repo/rpi/tasks',
 			'/repo/rpi',
 		])

@@ -1,8 +1,8 @@
 // Channels, origins and on-disk paths under HUMANLAYER_RIPTIDE_HOME. See plan.md §2.
 
-import { homedir } from 'node:os'
 import { join } from 'node:path'
 
+import { reefHome } from '@humanlayer/product-config/paths'
 import { authPaths } from '@humanlayer/session-sdk-auth'
 import { type Channel, isChannel } from '@humanlayer/session-sdk-base'
 import type { CodingAgent } from '@humanlayer/session-sdk-sessions'
@@ -18,7 +18,7 @@ export {
 } from '@humanlayer/session-sdk-base'
 
 function riptideHome(): string {
-	return process.env.HUMANLAYER_RIPTIDE_HOME || join(homedir(), '.humanlayer', 'riptide')
+	return reefHome()
 }
 
 /** pi's own folder: its logins, host ids, bindings and log. */

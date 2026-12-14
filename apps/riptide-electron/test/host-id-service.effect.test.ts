@@ -80,9 +80,7 @@ describe('HostIdService', () => {
 
 			expect(hostIds).toEqual([hostId, hostId])
 			expect(hostId).toBe('00000000-0000-4000-8000-000000000000')
-			expect(writes).toEqual([
-				{ path: '/test/home/.humanlayer/riptide/host_id', data: `${hostId}\n`, mode: 0o600 },
-			])
+			expect(writes).toEqual([{ path: '/test/home/.reef/host_id', data: `${hostId}\n`, mode: 0o600 }])
 		}).pipe(Effect.provide(layer))
 	})
 
@@ -102,7 +100,7 @@ describe('HostIdService', () => {
 			const service = yield* HostIdService
 			yield* service.get
 
-			expect(writes.map((write) => write.path)).toEqual(['/test/home/.humanlayer/riptide/host_id_my-stack'])
+			expect(writes.map((write) => write.path)).toEqual(['/test/home/.reef/host_id_my-stack'])
 		}).pipe(Effect.provide(layer))
 	})
 })

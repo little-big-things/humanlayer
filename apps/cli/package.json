@@ -26,14 +26,15 @@
     "@humanlayer/cli-win32-x64": "0.3.0"
   },
   "dependencies": {
-    "@humanlayer/riptide-api-contract": "workspace:*",
-    "@humanlayer/riptide-daemon": "workspace:*",
     "@humanlayer/agentlayer-provider-auth": "catalog:",
     "@humanlayer/agentlayer-provider-github-copilot": "catalog:",
     "@humanlayer/agentlayer-provider-openai-codex": "catalog:",
     "@humanlayer/codelayer": "catalog:",
     "@humanlayer/fold-codex": "0.1.32",
     "@humanlayer/fold-xai": "0.1.32",
+    "@humanlayer/product-config": "workspace:*",
+    "@humanlayer/riptide-api-contract": "workspace:*",
+    "@humanlayer/riptide-daemon": "workspace:*",
     "@orpc/client": "catalog:",
     "@orpc/contract": "catalog:",
     "@orpc/openapi-client": "catalog:",

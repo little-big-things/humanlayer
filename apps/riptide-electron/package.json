@@ -31,6 +31,7 @@
   },
   "dependencies": {
     "@effect/platform-node": "catalog:",
+    "@humanlayer/product-config": "workspace:*",
     "@humanlayer/riptide-electron-rpc": "workspace:*",
     "@humanlayer/schemas": "workspace:*",
     "@sentry/effect": "catalog:",

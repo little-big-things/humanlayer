@@ -174,9 +174,7 @@ export function DaemonsSettingsSection() {
 	const { targetDaemonVersion } = useTargetDaemonVersion()
 	const requestHostUpdate = useRequestHostUpdate()
 
-	const installCommand = targetDaemonVersion
-		? `npm install -g @humanlayer/cli@${targetDaemonVersion}`
-		: getHumanLayerCliInstallCommand(cliStage)
+	const installCommand = getHumanLayerCliInstallCommand(cliStage)
 
 	const requestUpdate = (hostId: string) => {
 		if (!targetDaemonVersion) return

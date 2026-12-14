@@ -1,6 +1,6 @@
 ---
 name: teleport
-description: Move the current task to a new HumanLayer session on another host (sandbox, cloud VM, or a machine you can SSH into).
+description: Move the current task to a new Reef session on another host (sandbox, cloud VM, or a machine you can SSH into).
 ---
 
 Move this task to a new session on another host. Ask every question up front, then do the work without more check-ins. Keep messages short.
@@ -11,7 +11,7 @@ The remote session is a new session in the same task. It does not resume this co
 
 Before asking anything, collect:
 
-- Stage: use `prod` unless `HUMANLAYER_SESSION_URL` or the user points elsewhere. `app.humanlayer.com` = prod, `app.codelayer.cloud` = beta, `app.dev.codelayer.gg` = dev.
+- Stage: use `prod` unless `HUMANLAYER_SESSION_URL` or the user points elsewhere. `reef.littlebigthings.co` = prod, `reef-staging.littlebigthings.co` = beta, `reef-staging.littlebigthings.co` = dev.
 - Session, task, task slug, workspace, and host IDs, plus the coding agent, provider, model, effort, and permission mode: read them from the `<humanlayer_session>` block in your system prompt.
 - Task directory: `.humanlayer/tasks/<task-slug>/`.
 - Git: branch, `git status`, and the remote to push to (for example `origin` or `upstream`). If there is only one remote, use it.
@@ -19,7 +19,7 @@ Before asking anything, collect:
 - Project workspace, if the workspace ID is set. The new host builds its worktree from the workspace's branch on the project's remote, so read both:
 
   ```bash
-  humanlayer api project-workspaces get-status --task-id <task-id> > /tmp/hl-workspace.json
+  reef api project-workspaces get-status --task-id <task-id> > /tmp/hl-workspace.json
   jq -r '.workspace.projectId, (.workspace.repositories[] | [.repositoryIdentity, .remoteUrl, .branch, .default] | @tsv)' /tmp/hl-workspace.json
   ```
 
@@ -79,31 +79,32 @@ Use the provider CLIs already signed in on this machine. Check `--help` when uns
 
 Run every interactive step in a named tmux session on the host (`hl-auth`, `hl-claude`, `hl-codex`, `hl-gh`, `hl-daemon`). Read the pane with `tmux capture-pane -p`, show the user any URL or code, and send their answers with `tmux send-keys`.
 
-1. Install missing tools: `tmux`, `git`, Node or Bun, `@humanlayer/cli`, and the chosen agents.
-2. Update the HumanLayer CLI, Claude Code, and `gh` to the latest version, even if they are already installed. Base images often ship old copies.
+1. Install missing tools: `tmux`, `git`, Node or Bun, Reef CLI, and the chosen agents.
+2. Install the Reef preview CLI, and update Claude Code and `gh`. Base images often ship old copies.
 
    ```bash
-   bun add -g @humanlayer/cli@latest                # or npm install -g @humanlayer/cli@latest
+   bash -o pipefail -c 'curl -fsSL https://github.com/little-big-things/humanlayer/releases/download/cli-v0.40.0-reef.2/install-reef.sh | sh'
+   export PATH="$HOME/bin:$PATH"
    curl -fsSL https://claude.ai/install.sh | bash   # installs to ~/.local/bin and keeps itself updated
    sudo apt-get update && sudo apt-get install -y --only-upgrade gh   # or brew upgrade gh
    ```
 
-   Put `~/.local/bin` and the HumanLayer CLI's directory first on `PATH`, then check that `command -v humanlayer claude gh` finds the new copies.
-3. HumanLayer login: `humanlayer login` (with `--dev` or `--beta` if needed). If the account has more than one organization, the CLI lists them; ask the user which to use and send the choice.
+   Put `~/.local/bin` and the Reef CLI's directory first on `PATH`, then check that `command -v reef claude gh` finds the new copies.
+3. Reef login: `reef login` (with `--dev` or `--beta` if needed). If the account has more than one organization, the CLI lists them; ask the user which to use and send the choice.
 4. Agent login:
    - Claude Code: `claude`, then finish the login. Test with `claude -p hi`.
-   - Codex: `humanlayer agents auth codex login` (stage flag before `agents`), and pick device code. Do not use `codex login`: HumanLayer keeps its own Codex credentials, so the Codex CLI login does not reach HumanLayer sessions. Check with `humanlayer agents auth codex status`, then test with a short `humanlayer codelayer` prompt.
+   - Codex: `reef agents auth codex login` (stage flag before `agents`), and pick device code. Do not use `codex login`: Reef keeps its own Codex credentials, so the Codex CLI login does not reach Reef sessions. Check with `reef agents auth codex status`, then test with a short `reef codelayer` prompt.
 5. GitHub: `gh auth status`; if signed out, run `gh auth login` and finish the device flow. Then `gh auth setup-git`.
 6. If the task has no workspace ID, clone the repo on the host and check out the pushed branch. Note the clone path; the session launches there.
-7. If the task has a workspace ID, do not clone by hand. Tell HumanLayer where each repository comes from on the new host, after the daemon is running (step 5) and you have its host ID:
+7. If the task has a workspace ID, do not clone by hand. Tell Reef where each repository comes from on the new host, after the daemon is running (step 5) and you have its host ID:
 
    ```bash
-   humanlayer api projects v2 repository-sources get --project-id <project-id> --host-id <remote-host-id>
-   humanlayer api projects v2 repository-sources upsert --project-id <project-id> --host-id <remote-host-id> \
+   reef api projects v2 repository-sources get --project-id <project-id> --host-id <remote-host-id>
+   reef api projects v2 repository-sources upsert --project-id <project-id> --host-id <remote-host-id> \
      --sources '{"<repository-identity>":{"kind":"managed_clone"}}'
    ```
 
-   Save every `unknown` source as `managed_clone`, which makes the daemon clone it under `~/.humanlayer/repos/`. If the host already has a checkout, use `{"kind":"filesystem","path":"/absolute/path"}` instead; it must be the top of a checkout with a remote matching the identity. Keep existing sources as they are.
+   Save every `unknown` source as `managed_clone`, which makes the daemon clone it under `~/.reef/repos/`. If the host already has a checkout, use `{"kind":"filesystem","path":"/absolute/path"}` instead; it must be the top of a checkout with a remote matching the identity. Keep existing sources as they are.
 8. Copy the secret files the user chose, by the steps in [references/secrets.md](references/secrets.md). For a managed clone that does not exist yet, wait for step 6: the daemon makes the clone during workspace setup.
 
 ## 5. Start the daemon
@@ -111,10 +112,10 @@ Run every interactive step in a named tmux session on the host (`hl-auth`, `hl-c
 You start the daemon. Never leave this step to the user.
 
 1. If a daemon for this stage is already running and healthy, reuse it.
-2. Linux with a user systemd and a saved `humanlayer login`: follow [references/systemd.md](references/systemd.md).
-3. Otherwise (macOS, no systemd, short-lived sandbox): run `humanlayer daemon launch` (with the stage flag) in tmux session `hl-daemon`.
+2. Linux with a user systemd and a saved `reef login`: follow [references/systemd.md](references/systemd.md).
+3. Otherwise (macOS, no systemd, short-lived sandbox): run `reef daemon launch` (with the stage flag) in tmux session `hl-daemon`.
 
-Wait for the startup logs to show the daemon is ready. Read the host ID from `~/.humanlayer/riptide/host_id` on the remote host.
+Wait for the startup logs to show the daemon is ready. Read the host ID from `~/.reef/host_id` on the remote host.
 
 ## 6. Launch the remote session
 
@@ -123,7 +124,7 @@ Run this from the current host. It records a session for the remote daemon; the 
 If the task has a workspace ID, save the repository sources first (step 4.7), then:
 
 ```bash
-humanlayer api sessions v2 create \
+reef api sessions v2 create \
   --task-id <task-id> \
   --workspace-id <workspace-id> \
   --host-id <remote-host-id> \
@@ -138,7 +139,7 @@ humanlayer api sessions v2 create \
 If the workspace ID is `none` (a task launched in a plain directory), launch in the clone from step 4:
 
 ```bash
-humanlayer api sessions launch \
+reef api sessions launch \
   --task-id '"<task-id>"' \
   --working-directory <clone-path-on-remote-host> \
   --host-id <remote-host-id> \
@@ -153,7 +154,7 @@ humanlayer api sessions launch \
 Then poll the new session's `status` until the daemon moves it to `launching`, `running`, or `ready_for_input`, or it fails:
 
 ```bash
-humanlayer api sync sessions --where '{"type":"comparison","field":["id"],"operator":"eq","value":"<new-session-id>"}'
+reef api sync sessions --where '{"type":"comparison","field":["id"],"operator":"eq","value":"<new-session-id>"}'
 ```
 
 `--title` takes a JSON value in both commands, so wrap it in both quote styles as shown.
@@ -163,14 +164,14 @@ A returned session ID only means the request was saved. Do not report success un
 For a project workspace, the session first sits in `waiting_for_workspace` while the new host clones and makes the worktree. Check setup on the new host:
 
 ```bash
-humanlayer api project-workspaces get-status --task-id <task-id> > /tmp/hl-workspace.json
+reef api project-workspaces get-status --task-id <task-id> > /tmp/hl-workspace.json
 jq -r '.materializations[] | .hostName as $h | .repositories[] | [$h, .repository.repositoryIdentity, .status.status, (.status.materialization.path // ""), (.status.error // "" | tostring)] | @tsv' /tmp/hl-workspace.json
 ```
 
 A setup error before the worktree exists leaves the session waiting forever instead of failing. Show the error, fix the cause, then retry with that repository's `status.updatedAt`:
 
 ```bash
-humanlayer api project-workspaces retry-repository-setup --task-id <task-id> --host-id <remote-host-id> \
+reef api project-workspaces retry-repository-setup --task-id <task-id> --host-id <remote-host-id> \
   --repository-identity <repository-identity> --expected-updated-at <status.updatedAt>
 ```
 
@@ -189,11 +190,11 @@ Give the user:
 
 Say what failed, show the error, list the steps to fix it, and offer to run them. Common cases:
 
-- `ORGANIZATION_REQUIRED` or expired login: run `humanlayer login` again with the stage flag.
+- `ORGANIZATION_REQUIRED` or expired login: run `reef login` again with the stage flag.
 - Daemon already running for this stage: reuse it, or stop it first if it is unhealthy.
 - `HOST_NOT_AUTHORIZED`: the host ID does not match a daemon signed in to this organization.
 - `REPOSITORY_SOURCES_REQUIRED`: the new host has no saved source for a repository. Save one with `projects v2 repository-sources upsert` (step 4.7), then launch again.
 - Setup error saying unpublished commits are not transferred: the pinned commit was never pushed. Push it to the project's remote, then retry setup.
 - Session stuck in `waiting_for_workspace`: read `project-workspaces get-status` (step 6).
 - The agent on the new host reports a missing setting or key: check that the file is on the host and in the project's copy files, then copy it ([references/secrets.md](references/secrets.md)).
-- Session `failed`: read the daemon logs (`journalctl --user -u humanlayer-daemon.service -n 100 --no-pager` or the `hl-daemon` pane).
+- Session `failed`: read the daemon logs (`journalctl --user -u reef-daemon.service -n 100 --no-pager` or the `hl-daemon` pane).

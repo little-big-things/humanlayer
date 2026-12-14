@@ -12,7 +12,7 @@ interface ResolveWorkOSTokenDeps {
 /**
  * Resolve a WorkOS access token for API calls.
  * Priority: stored session → refresh expired session → error.
- * Run `humanlayer login` to create a stored session via device auth.
+ * Run `reef login` to create a stored session via device auth.
  */
 export async function resolveWorkOSToken(
 	envName: EnvironmentName,
@@ -55,7 +55,7 @@ export async function resolveWorkOSTokenWithDeps(
 		}
 	}
 
-	throw new Error('Not logged in. Run `humanlayer login` first, or pass --token.')
+	throw new Error('Not logged in. Run `reef login` first, or pass --token.')
 }
 
 export async function refreshWorkOSToken(apiOrigin: string, refreshToken: string) {

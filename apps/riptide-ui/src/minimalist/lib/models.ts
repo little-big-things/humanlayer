@@ -10,7 +10,7 @@ export const AGENT_NAMES: Record<Agent, string> = { claude: 'Claude Code', codel
 export const AGENT_PROVIDERS = { claude: 'anthropic', codelayer: 'codex' } as const satisfies Record<Agent, string>
 
 /** Run on the host to sign it in to Codex, as the standard setup dialog instructs. */
-export const CODEX_SIGN_IN = 'humanlayer agents auth codex login'
+export const CODEX_SIGN_IN = 'reef agents auth codex login'
 
 export type ModelOption = {
 	agent: Agent

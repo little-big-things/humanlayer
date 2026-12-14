@@ -9,14 +9,14 @@
 Check the CLI and whether it already has a working session:
 
 ```bash
-humanlayer --version
-humanlayer --dev api sync online-hosts --limit 1
+reef --version
+reef --dev api sync online-hosts --limit 1
 ```
 
 If this prints `Not logged in`, run the login in a tmux window, because it waits for a browser and then asks for an organization:
 
 ```bash
-tmux new-window -d -n hl-login 'humanlayer --dev login; echo EXIT=$?; sleep 600'
+tmux new-window -d -n hl-login 'reef --dev login; echo EXIT=$?; sleep 600'
 sleep 4; tmux capture-pane -p -t hl-login | grep -v '^$' | tail -10
 ```
 

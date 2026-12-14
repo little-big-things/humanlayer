@@ -1,3 +1,4 @@
+import { reefHome } from '@humanlayer/product-config/paths'
 import type { DaemonStage } from '@humanlayer/schemas/effect/daemon/stage'
 import * as Clock from 'effect/Clock'
 import * as Config from 'effect/Config'
@@ -89,8 +90,7 @@ export const loadElectronConfig = Effect.gen(function* () {
 		cdpEnabled: !platform.isPackaged && !disableCdp,
 		openDevTools: !platform.isPackaged && !testMode,
 		logPath: pathService.join(
-			platform.homeDirectory,
-			'.humanlayer',
+			reefHome(platform.homeDirectory),
 			'electrondata',
 			devstackId ? `${channel}-${devstackId}` : channel,
 			'logs',

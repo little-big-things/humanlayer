@@ -1,4 +1,5 @@
 import { ProperLockfile } from '@humanlayer/effect-proper-lockfile'
+import { reefHome } from '@humanlayer/product-config/paths'
 import { DaemonLockOwner, type DaemonLeaseIdentity } from '@humanlayer/schemas/effect/daemon/identity'
 import * as Config from 'effect/Config'
 import * as Crypto from 'effect/Crypto'
@@ -43,7 +44,7 @@ export const DaemonInstanceLockLive = Layer.effect(
 						),
 					),
 			)
-			const lockDirectory = pathService.join(homeDirectory, '.humanlayer', 'riptide', 'daemon-locks')
+			const lockDirectory = pathService.join(reefHome(homeDirectory), 'daemon-locks')
 			const lockPath = pathService.join(lockDirectory, `${tupleHash}.lock`)
 			yield* fileSystem
 				.makeDirectory(lockDirectory, { recursive: true })

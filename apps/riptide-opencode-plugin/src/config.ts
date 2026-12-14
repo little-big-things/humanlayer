@@ -3,15 +3,15 @@
 // its own logins and host id.
 
 import { existsSync } from 'node:fs'
-import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { reefHome } from '@humanlayer/product-config/paths'
 import { createDeviceLogin, createSessionClient } from '@humanlayer/session-sdk-auth'
 import { type Channel, errorMessage, logLine } from '@humanlayer/session-sdk-base'
 
 function riptideHome(): string {
-	return process.env.HUMANLAYER_RIPTIDE_HOME || join(homedir(), '.humanlayer', 'riptide')
+	return reefHome()
 }
 
 export function opencodeDir(): string {

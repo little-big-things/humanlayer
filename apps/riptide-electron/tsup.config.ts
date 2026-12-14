@@ -5,7 +5,7 @@ export default defineConfig({
 	format: ['cjs'],
 	platform: 'node',
 	external: ['electron', 'node-pty', 'electron-updater'],
-	noExternal: ['@humanlayer/riptide-electron-rpc', '@humanlayer/schemas'],
+	noExternal: ['@humanlayer/riptide-electron-rpc', '@humanlayer/schemas', '@humanlayer/product-config'],
 	outDir: 'dist',
 	sourcemap: true,
 	clean: true,

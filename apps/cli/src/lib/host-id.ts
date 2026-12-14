@@ -1,8 +1,9 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { homedir } from 'node:os'
 import { join } from 'node:path'
 
-const HOST_ID_DIR = join(homedir(), '.humanlayer', 'riptide')
+import { reefHome } from '@humanlayer/product-config/paths'
+
+const HOST_ID_DIR = reefHome()
 
 export function getHostIdFilePath(hostIdDirectory: string, stackId: string | undefined): string {
 	return join(hostIdDirectory, stackId ? `host_id_${stackId}` : 'host_id')

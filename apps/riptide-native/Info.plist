@@ -3,6 +3,6 @@
 <plist version="1.0">
 <dict>
     <key>NSAppDataUsageDescription</key>
-    <string>HumanLayer runs your configured workspace setup command, which may request data from other applications.</string>
+    <string>Reef runs your configured workspace setup command, which may request data from other applications.</string>
 </dict>
 </plist>

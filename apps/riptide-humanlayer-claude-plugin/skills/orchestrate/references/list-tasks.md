@@ -1,7 +1,7 @@
 # List tasks and their session statuses
 
 ```bash
-humanlayer --dev api tasks list --limit 50 > /tmp/hl-tasks.json
+reef --dev api tasks list --limit 50 > /tmp/hl-tasks.json
 jq -r '.rows[] | select(.archived | not) | [.id, .slug, (.ticket_id // "-"), (.workflow_type // "freeform")] | @tsv' /tmp/hl-tasks.json
 ```
 
@@ -11,7 +11,7 @@ A task has no status of its own. Its sessions do. To show the latest session's s
 
 ```bash
 ids=$(jq -r '[.rows[] | select(.archived | not) | .id] | join(",")' /tmp/hl-tasks.json)
-humanlayer --dev api sync sessions --task-id "$ids" --limit 1000 > /tmp/hl-sessions.json
+reef --dev api sync sessions --task-id "$ids" --limit 1000 > /tmp/hl-sessions.json
 jq -r '.rows | group_by(.task_id)[] | sort_by(.created_at | tonumber) | last | [.task_id, .status, .title] | @tsv' /tmp/hl-sessions.json
 ```
 

@@ -1,7 +1,8 @@
 import { access, chmod, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
-import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+
+import { reefHome } from '@humanlayer/product-config/paths'
 
 import logger from '@/logger'
 
@@ -11,7 +12,7 @@ import { embeddedFiles, PLUGIN_VERSION } from './bundled-rpi-plugin'
 /**
  * Default base directory for Riptide plugins
  */
-const DEFAULT_PLUGINS_DIR = join(homedir(), '.humanlayer', 'riptide', 'plugins')
+const DEFAULT_PLUGINS_DIR = join(reefHome(), 'plugins')
 const MODULE_DIRECTORY = dirname(fileURLToPath(import.meta.url))
 const pendingPluginWrites = new Map<string, Promise<string>>()
 

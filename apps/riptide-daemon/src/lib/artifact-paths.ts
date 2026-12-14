@@ -1,6 +1,7 @@
 import { appendFile, lstat, mkdir, readdir, readlink, rename, rm, symlink, unlink } from 'node:fs/promises'
-import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
+
+import { reefHome } from '@humanlayer/product-config/paths'
 
 import { checkArtifactsGitignored } from '@/effects/check-artifacts-gitignored'
 import type { DaemonRuntime } from '@/effects/runtime'
@@ -8,10 +9,10 @@ import { logger } from '@/logger'
 
 /**
  * Get the UUID-based artifact storage path.
- * ~/.humanlayer/riptide/artifacts/{taskId}/
+ * ~/.reef/artifacts/{taskId}/ (or REEF_HOME)
  */
 export function getArtifactStoragePath(taskId: string): string {
-	return join(homedir(), '.humanlayer', 'riptide', 'artifacts', taskId)
+	return join(reefHome(), 'artifacts', taskId)
 }
 
 /**

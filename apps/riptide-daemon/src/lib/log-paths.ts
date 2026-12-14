@@ -1,13 +1,15 @@
 import { homedir } from 'node:os'
 import path from 'node:path'
 
+import { reefHome } from '@humanlayer/product-config/paths'
+
 import { BUILD_TYPE as BUILD_TYPE_MACRO, BUILD_VERSION, LOG_BASE } from '@/lib/macros'
 
 const normalizeLogPath = (filePath: string) =>
 	filePath.startsWith('~') ? path.join(homedir(), filePath.slice(1)) : filePath
 
 const buildType = process.env.BUILD_TYPE ?? BUILD_TYPE_MACRO ?? 'local'
-const logBase = process.env.LOG_BASE ?? LOG_BASE ?? '~/.humanlayer/riptide/logs'
+const logBase = process.env.LOG_BASE || LOG_BASE || path.join(reefHome(), 'logs')
 const now = new Date()
 const timeString = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}_${now.getHours()}-${now.getMinutes()}-${now.getSeconds()}`
 const buildIdentity = `${buildType}-${BUILD_VERSION ?? 'dev'}-${timeString}`

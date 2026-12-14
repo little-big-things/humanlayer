@@ -20,6 +20,7 @@
 		"mock-cloud": "node test/mock-cloud/server.ts"
 	},
 	"dependencies": {
+		"@humanlayer/product-config": "workspace:*",
 		"@humanlayer/session-sdk-artifacts": "workspace:*",
 		"@humanlayer/session-sdk-auth": "workspace:*",
 		"@humanlayer/session-sdk-base": "workspace:*",

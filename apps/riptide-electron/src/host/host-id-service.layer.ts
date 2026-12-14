@@ -1,3 +1,4 @@
+import { reefHome } from '@humanlayer/product-config/paths'
 import { HostIdPersistenceError } from '@humanlayer/riptide-electron-rpc'
 import * as Crypto from 'effect/Crypto'
 import * as Effect from 'effect/Effect'
@@ -22,9 +23,8 @@ export const makeHostIdServiceLive = (config: ElectronConfig) =>
 			// daemon running on this machine is detected as colocated (not remote).
 			// Must mirror apps/riptide-daemon/src/lib/host-id.ts and
 			// apps/riptide-native/src/daemon.rs (get_host_id_path):
-			//   ~/.humanlayer/riptide/host_id            (default)
-			//   ~/.humanlayer/riptide/host_id_<DEVSTACK_ID>  (when DEVSTACK_ID is set)
-			const hostIdDirectory = pathService.join(config.homeDirectory, '.humanlayer', 'riptide')
+			//   ~/.reef/host_id (or host_id_<DEVSTACK_ID>)
+			const hostIdDirectory = reefHome(config.homeDirectory)
 			const hostIdPath = pathService.join(
 				hostIdDirectory,
 				config.devstackId ? `host_id_${config.devstackId}` : 'host_id',

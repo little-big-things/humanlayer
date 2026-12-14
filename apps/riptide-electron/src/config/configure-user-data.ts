@@ -1,6 +1,6 @@
-import { homedir } from 'node:os'
 import { basename, join } from 'node:path'
 
+import { reefHome } from '@humanlayer/product-config/paths'
 import { app } from 'electron'
 
 import { resolveChannel } from './electron-channel'
@@ -17,7 +17,7 @@ const channel = resolveChannel({
 const devstackId = process.env.DEVSTACK_ID
 const profileDir = devstackId ? `${channel}-${devstackId}` : channel
 const userDataPath =
-	process.env.RIPTIDE_ELECTRON_USER_DATA_DIR ?? join(homedir(), '.humanlayer', 'electrondata', profileDir, 'userdata')
+	process.env.RIPTIDE_ELECTRON_USER_DATA_DIR ?? join(reefHome(), 'electrondata', profileDir, 'userdata')
 app.setPath('userData', userDataPath)
 
 // Channel resolved synchronously at startup, for decisions that cannot wait for

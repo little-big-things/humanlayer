@@ -1,6 +1,6 @@
 ---
 name: orchestrate
-description: Toolbox for driving HumanLayer from the CLI - log in, pick a host, launch tasks in their own worktrees, launch sessions, list tasks and their PRs, and copy, move, or upload task artifacts.
+description: Toolbox for driving Reef from the CLI - log in, pick a host, launch tasks in their own worktrees, launch sessions, list tasks and their PRs, and copy, move, or upload task artifacts.
 ---
 
 Find the job, read its reference, run the commands, and report the result in a line or two.
@@ -22,4 +22,4 @@ Rules:
 - Use one environment flag everywhere: none for production, `--beta`, or `--dev`. The references use `--dev`.
 - On `Not logged in`, follow login.md and retry.
 - Save large results to a file before reading them with `jq`.
-- On an unknown command or flag, run `humanlayer --dev api <group> <command> --help`.
+- On an unknown command or flag, run `reef --dev api <group> <command> --help`.

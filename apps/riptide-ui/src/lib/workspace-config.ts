@@ -51,7 +51,7 @@ export type WorkspaceConfigLoadState =
 export const WORKSPACE_CONFIG_DEFAULTS = {
 	disabled: false,
 	setupBlocksFirstSession: false,
-	pathTemplate: '~/.humanlayer/workspaces/{{ TASKSLUG }}/{{ REPOBASENAME }}',
+	pathTemplate: '~/.reef/workspaces/{{ TASKSLUG }}/{{ REPOBASENAME }}',
 	branchTemplate: '{{ TASKSLUG }}',
 	sourceRef: 'origin/main',
 	setupCommand: '',

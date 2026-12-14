@@ -73,7 +73,7 @@ export function SentryDsnMacro() {
 }
 
 export function LogBaseMacro() {
-	return requireEnvironmentWithDefault('LOG_BASE', '~/.humanlayer/riptide/logs')
+	return requireEnvironmentWithDefault('LOG_BASE', '')
 }
 
 export function ApiOriginMacro() {

@@ -59,7 +59,11 @@ async function post($: EngineInterface, event: ModEvent): Promise<void> {
 async function connect($: EngineInterface): Promise<boolean> {
 	const parent = await $.process.run(['/bin/sh', '-c', 'echo $PPID'])
 	const pid = parent.stdout.trim()
-	const home = (await $.env.get('HUMANLAYER_RIPTIDE_HOME')) || `${await $.env.get('HOME')}/.humanlayer/riptide`
+	const userHome = await $.env.get('HOME')
+	const configuredHome = (await $.env.get('REEF_HOME')) || (await $.env.get('HUMANLAYER_RIPTIDE_HOME'))
+	let home = configuredHome || `${userHome}/.reef`
+	if (home === '~') home = userHome
+	else if (home.startsWith('~/')) home = `${userHome}/${home.slice(2)}`
 	socket = `${home}/claude-code/run/${pid}.sock`
 	for (let i = 0; i < 40; i++) {
 		try {

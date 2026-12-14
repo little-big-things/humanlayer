@@ -1,18 +1,19 @@
 import { mkdir, rename, writeFile } from 'node:fs/promises'
-import { homedir } from 'node:os'
 import { join } from 'node:path'
 
+import { reefHome } from '@humanlayer/product-config/paths'
+
 /**
- * The machine-local HumanLayer state directory (`~/.humanlayer/riptide` unless RIPTIDE_STATE_DIR
+ * The machine-local Reef state directory (`~/.reef` unless RIPTIDE_STATE_DIR
  * overrides it, which tests and relocated installs do).
  *
- * Deliberately a LEAF module (node builtins only): it is read by BOTH the daemon (long-lived
+ * Shared by BOTH the daemon (long-lived
  * process) and the CLI hook processes that Claude Code spawns per tool call, and those two must
  * agree on the path or the cross-process authorship journal (./git/authorship-journal) silently
  * splits into two stores that never meet.
  */
 export function riptideStateDir(): string {
-	return process.env.RIPTIDE_STATE_DIR || join(homedir(), '.humanlayer', 'riptide')
+	return process.env.RIPTIDE_STATE_DIR || reefHome()
 }
 
 /**

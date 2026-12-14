@@ -1,3 +1,4 @@
+import { reefHome } from '@humanlayer/product-config/paths'
 import { Config, Context, Duration, Effect, Layer, Path } from 'effect'
 
 interface RepositorySourceConfiguration {
@@ -18,7 +19,7 @@ export const RepositorySourceContextLive = Layer.effect(
 		const home = yield* Config.String('HOME')
 		const root = path.resolve(
 			yield* Config.String('RIPTIDE_MANAGED_REPOSITORY_ROOT').pipe(
-				Config.withDefault(path.join(home, '.humanlayer', 'repos')),
+				Config.withDefault(path.join(reefHome(home), 'repos')),
 			),
 		)
 		const cloneTimeout = yield* Config.Duration('RIPTIDE_MANAGED_REPOSITORY_CLONE_TIMEOUT').pipe(

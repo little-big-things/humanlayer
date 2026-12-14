@@ -1,11 +1,12 @@
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
-import { homedir } from 'node:os'
 import { join } from 'node:path'
+
+import { reefHome } from '@humanlayer/product-config/paths'
 
 import type { EnvironmentName } from '../lib/macros'
 
 function credentialsDir(): string {
-	return process.env.HUMANLAYER_RIPTIDE_HOME ?? join(homedir(), '.humanlayer', 'riptide')
+	return reefHome()
 }
 
 function sessionFile(env: EnvironmentName): string {

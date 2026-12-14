@@ -19,7 +19,7 @@ export function getRepairCommand(
 	installationSource: string | null | undefined,
 ): string {
 	if (agent === 'codex') {
-		return `${getHumanLayerCliInstallCommand(buildConfig.type)} && humanlayer agents auth codex login`
+		return `${getHumanLayerCliInstallCommand(buildConfig.type)} && reef agents auth codex login`
 	}
 	return getClaudeRepairCommand(failureReason as Parameters<typeof getClaudeRepairCommand>[0], installationSource)
 }

@@ -490,7 +490,7 @@ export function recentSourceDirectories(
 			sources.set(task.default_working_directory, task.workspace_spec.directory)
 	const directories = recent
 		.map((dir) => sources.get(dir) ?? dir)
-		.filter((dir) => !dir.includes('/.humanlayer/workspaces/'))
+		.filter((dir) => !dir.includes('/.humanlayer/workspaces/') && !dir.includes('/.reef/workspaces/'))
 	return [...new Set(directories)]
 }
 

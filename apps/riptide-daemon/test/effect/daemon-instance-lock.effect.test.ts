@@ -144,7 +144,7 @@ describe('DaemonInstanceLock', () => {
 		).pipe(Effect.provide(NodeFileSystem.layer)),
 	)
 
-	it.effect('uses a product-neutral path and records canonical owner metadata', () =>
+	it.effect('uses the Reef state directory and records canonical owner metadata', () =>
 		Effect.scoped(
 			Effect.gen(function* () {
 				const fileSystem = yield* FileSystem.FileSystem
@@ -153,11 +153,9 @@ describe('DaemonInstanceLock', () => {
 				yield* Effect.gen(function* () {
 					const lock = yield* DaemonInstanceLock
 					const lease = yield* lock.acquire(request)
-					expect(
-						lease.lockPath.startsWith(
-							pathService.join(homeDirectory, '.humanlayer', 'riptide', 'daemon-locks'),
-						),
-					).toBe(true)
+					expect(lease.lockPath.startsWith(pathService.join(homeDirectory, '.reef', 'daemon-locks'))).toBe(
+						true,
+					)
 					const ownerContents = yield* fileSystem.readFileString(
 						pathService.join(lease.lockPath, 'owner.json'),
 					)

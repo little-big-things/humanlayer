@@ -22,6 +22,7 @@
 		"typescript": "catalog:"
 	},
 	"dependencies": {
+		"@humanlayer/product-config": "workspace:*",
 		"@humanlayer/schemas": "workspace:*",
 		"zod": "catalog:"
 	}

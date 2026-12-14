@@ -73,6 +73,6 @@ describe('resolveWorkOSToken', () => {
 				save: async () => undefined,
 				refresh: refreshWorkOSToken,
 			}),
-		).rejects.toThrow('Run `humanlayer login` first')
+		).rejects.toThrow('Run `reef login` first')
 	})
 })

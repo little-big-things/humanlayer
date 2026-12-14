@@ -2,13 +2,11 @@ import * as NodePath from '@effect/platform-node/NodePath'
 import { describe, expect, it } from '@effect/vitest'
 import { ClaudeNotFoundError, ClaudeUpdateError } from '@humanlayer/riptide-electron-rpc'
 import * as ConfigProvider from 'effect/ConfigProvider'
-import * as Deferred from 'effect/Deferred'
 import * as Effect from 'effect/Effect'
 import * as FileSystem from 'effect/FileSystem'
 import * as Layer from 'effect/Layer'
 import * as PlatformError from 'effect/PlatformError'
 import { ChildProcess, ChildProcessSpawner } from 'effect/process'
-import * as Ref from 'effect/Ref'
 import * as Sink from 'effect/Sink'
 import * as Stream from 'effect/Stream'
 
@@ -335,31 +333,19 @@ describe('ClaudeCodeCli and HumanLayerCli', () => {
 		}).pipe(Effect.provide(layer), Effect.scoped)
 	})
 
-	it.effect('queues the best-effort CLI update only once in the application scope', () =>
+	it.effect('never installs the upstream CLI in packaged Reef builds', () =>
 		Effect.gen(function* () {
-			const started = yield* Deferred.make<void>()
-			const executions = yield* Ref.make(0)
 			const calls: CommandCall[] = []
 			const layer = makeDiagnosticsLayer({
 				calls,
-				commands: [
-					loginEnvironmentCommand,
-					{ executable: 'npm', arguments: ['install', '-g', '@humanlayer/cli@latest'], exitCode: 0 },
-				],
-				onSpawn: (call) =>
-					call.executable === 'npm'
-						? Ref.update(executions, (count) => count + 1).pipe(
-								Effect.andThen(Deferred.succeed(started, undefined)),
-							)
-						: Effect.void,
+				commands: [],
 			})
 
 			yield* Effect.gen(function* () {
 				const humanLayerCli = yield* HumanLayerCli
 				yield* humanLayerCli.updateToLatest
 				yield* humanLayerCli.updateToLatest
-				yield* Deferred.await(started)
-				expect(yield* Ref.get(executions)).toBe(1)
+				expect(calls).toEqual([])
 			}).pipe(Effect.provide(layer), Effect.scoped)
 		}),
 	)

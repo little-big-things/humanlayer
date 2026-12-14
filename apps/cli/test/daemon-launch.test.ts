@@ -5,10 +5,10 @@ import { formatDaemonLaunchError, loginCommandForEnvironment } from '../src/comm
 
 describe('daemon launch errors', () => {
 	it.each([
-		['prod', 'humanlayer login'],
-		['beta', 'humanlayer --beta login'],
-		['dev', 'humanlayer --dev login'],
-		['local', 'humanlayer --local login'],
+		['prod', 'reef login'],
+		['beta', 'reef --beta login'],
+		['dev', 'reef --dev login'],
+		['local', 'reef --local login'],
 	] as const)('shows the correct login command for %s', (environment, loginCommand) => {
 		const error = new ORPCError('ORGANIZATION_REQUIRED', {
 			status: 403,

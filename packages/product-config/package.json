@@ -1,0 +1,15 @@
+{
+	"name": "@humanlayer/product-config",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		"./paths": "./src/paths.ts"
+	},
+	"scripts": {
+		"typecheck": "tsc --noEmit"
+	},
+	"devDependencies": {
+		"@types/node": "^24.0.0"
+	}
+}

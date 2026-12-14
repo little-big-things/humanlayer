@@ -112,10 +112,10 @@ describe('isArtifactPath', () => {
 		expect(isArtifactPath('.humanlayer/tasks/eng-123/plan.md', cwd)).toBe(true)
 	})
 
-	test('matches path in ~/.humanlayer/riptide/artifacts directory', () => {
+	test('matches path in ~/.reef/artifacts directory', () => {
 		const { homedir } = require('node:os')
 		const homePath = homedir()
-		expect(isArtifactPath(`${homePath}/.humanlayer/riptide/artifacts/some-uuid/file.md`, cwd)).toBe(true)
+		expect(isArtifactPath(`${homePath}/.reef/artifacts/some-uuid/file.md`, cwd)).toBe(true)
 	})
 
 	test('does not match .humanlayer without tasks subdirectory', () => {

@@ -5,7 +5,7 @@
 # Required env:
 #   APP_ORIGIN  CLOUD_ORIGIN  API_ORIGIN  SYNC_ORIGIN  WORKOS_CLIENT_ID
 # Optional env:
-#   DEEP_LINK_SCHEME (default: selfhost-humanlayer)   OUT_DIR (default: ../.deploy)
+#   DEEP_LINK_SCHEME (default: reef)   OUT_DIR (default: ../.deploy)
 set -eu
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 OUT_DIR=${OUT_DIR:-"$ROOT/../.deploy"}
@@ -22,7 +22,7 @@ export VITE_PUBLIC_BILLING_ENFORCEMENT_ENABLED=false
 export VITE_PUBLIC_BUILD_TYPE=prod
 export VITE_PUBLIC_REMOTE_DAEMON_BUILD_TYPE=prod
 export VITE_PUBLIC_ENVIRONMENT=prod
-export VITE_PUBLIC_DEEP_LINK_SCHEME="${DEEP_LINK_SCHEME:-selfhost-humanlayer}"
+export VITE_PUBLIC_DEEP_LINK_SCHEME="${DEEP_LINK_SCHEME:-reef}"
 export VITE_PUBLIC_BUILD_VERSION="$(git -C "$ROOT" rev-parse --short HEAD)"
 
 for pair in riptide-ui:app riptide-cloud:admin; do

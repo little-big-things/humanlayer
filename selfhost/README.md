@@ -295,12 +295,11 @@ selfhost/build-cli.sh --all
 Binaries land in `apps/cli/dist`. With no staging, use the production values for both. Then, on each developer machine:
 
 ```bash
-export HUMANLAYER_RIPTIDE_HOME=$HOME/.humanlayer-selfhost   # keeps this login apart from a stock install
-humanlayer-darwin-arm64 login
-humanlayer-darwin-arm64 daemon launch
+reef login
+reef daemon launch
 ```
 
-Do not use the "Copy start command" button in the app; it gives the stock command.
+Install the Reef-named release assets using [TEAM-GUIDE.md](TEAM-GUIDE.md). Reef defaults to `~/.reef`; no legacy environment export is needed. The source build filenames retain upstream names, but published executables are named `reef`. Desktop users do not need to launch a separate daemon. Preview updates are manual: replace the desktop app or rerun the installer from the chosen Reef release, never install the upstream npm package.
 
 ### 12. GitHub App (optional)
 

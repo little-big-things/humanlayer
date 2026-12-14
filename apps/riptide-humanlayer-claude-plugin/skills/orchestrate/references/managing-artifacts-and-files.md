@@ -5,14 +5,14 @@ Artifacts are the files in a task's `.humanlayer/tasks/<slug>/` folder. `storage
 ## List
 
 ```bash
-humanlayer --dev api artifacts list --task-id <task id> > /tmp/hl-artifacts.json
+reef --dev api artifacts list --task-id <task id> > /tmp/hl-artifacts.json
 jq -r '.artifacts[] | [.fileName, .storageType, .fileSizeBytes] | @tsv' /tmp/hl-artifacts.json
 ```
 
 `artifacts list` returns no IDs. To delete, you need the ID from the sync metadata:
 
 ```bash
-humanlayer --dev api sync artifacts-metadata --task-id <task id> > /tmp/hl-artifact-meta.json
+reef --dev api sync artifacts-metadata --task-id <task id> > /tmp/hl-artifact-meta.json
 jq -r '.rows[] | select(.is_deleted | not) | [.id, .file_name] | @tsv' /tmp/hl-artifact-meta.json
 ```
 
@@ -24,7 +24,7 @@ Text:
 
 ```bash
 content="$(cat "<path>"; printf x)"; content="${content%x}"
-humanlayer --dev api artifacts upsert --task-id <task id> --file-name "<file name>" --content "$content"
+reef --dev api artifacts upsert --task-id <task id> --file-name "<file name>" --content "$content"
 ```
 
 Binary, or text over about 1 MB, which is too long for one command-line argument:
@@ -34,7 +34,7 @@ f="<path>"
 size=$(wc -c < "$f" | tr -d ' ')
 hash=$(shasum -a 256 "$f" | cut -d' ' -f1)
 type=$(file --brief --mime-type "$f")
-humanlayer --dev api artifacts create-upload --task-id <task id> --file-name "<file name>" \
+reef --dev api artifacts create-upload --task-id <task id> --file-name "<file name>" \
   --content-type "$type" --content-hash "$hash" --file-size-bytes "$size" > /tmp/hl-upload.json
 curl -sS -f -X PUT -H "Content-Type: $type" --data-binary @"$f" "$(jq -r .uploadUrl /tmp/hl-upload.json)"
 ```
@@ -48,15 +48,15 @@ curl -sS -f -X PUT -H "Content-Type: $type" --data-binary @"$f" "$(jq -r .upload
 Text: read the content, then upsert it into the other task.
 
 ```bash
-humanlayer --dev api artifacts get --task-id <from task id> --file-name "<file name>" > /tmp/hl-artifact.json
+reef --dev api artifacts get --task-id <from task id> --file-name "<file name>" > /tmp/hl-artifact.json
 content="$(jq -j .content /tmp/hl-artifact.json; printf x)"; content="${content%x}"
-humanlayer --dev api artifacts upsert --task-id <to task id> --file-name "<file name>" --content "$content"
+reef --dev api artifacts upsert --task-id <to task id> --file-name "<file name>" --content "$content"
 ```
 
 Binary: `get` returns a `downloadUrl` instead of `content`. Download the file, then upload it as a binary file above.
 
 ```bash
-humanlayer --dev api artifacts get --task-id <from task id> --file-name "<file name>" > /tmp/hl-artifact.json
+reef --dev api artifacts get --task-id <from task id> --file-name "<file name>" > /tmp/hl-artifact.json
 curl -sS -f -o /tmp/hl-artifact-file "$(jq -r .downloadUrl /tmp/hl-artifact.json)"
 ```
 
@@ -65,7 +65,7 @@ curl -sS -f -o /tmp/hl-artifact-file "$(jq -r .downloadUrl /tmp/hl-artifact.json
 Copy it, check the hashes match, then delete the original:
 
 ```bash
-humanlayer --dev api artifacts update-deletion-status --artifact-id <artifact id> --is-deleted true
+reef --dev api artifacts update-deletion-status --artifact-id <artifact id> --is-deleted true
 ```
 
 Deleting also removes the file from the task's folder on every host. To undo, run the same command with `--is-deleted false`.
@@ -73,7 +73,7 @@ Deleting also removes the file from the task's folder on every host. To undo, ru
 ## Check
 
 ```bash
-humanlayer --dev api artifacts get --task-id <task id> --file-name "<file name>" | jq -r '.storageType, .contentHash'
+reef --dev api artifacts get --task-id <task id> --file-name "<file name>" | jq -r '.storageType, .contentHash'
 ```
 
 A copy's `contentHash` matches the source's. For a binary upload, it equals the SHA-256 `$hash`.

@@ -11,9 +11,9 @@ const host = { id: 'host-1', name: 'Build machine', isColocated: false }
 
 describe('coding-agent setup variants', () => {
 	test.each([
-		['codelayer', 'codex', 'Codex', [HUMANLAYER_CLI_INSTALL_COMMAND, 'humanlayer agents auth codex login']],
-		['fold', 'codex', 'Codex', [HUMANLAYER_CLI_INSTALL_COMMAND, 'humanlayer fold auth codex login']],
-		['fold', 'xai', 'Grok', [HUMANLAYER_CLI_INSTALL_COMMAND, 'humanlayer fold auth xai login']],
+		['codelayer', 'codex', 'Codex', [HUMANLAYER_CLI_INSTALL_COMMAND, 'reef agents auth codex login']],
+		['fold', 'codex', 'Codex', [HUMANLAYER_CLI_INSTALL_COMMAND, 'reef fold auth codex login']],
+		['fold', 'xai', 'Grok', [HUMANLAYER_CLI_INSTALL_COMMAND, 'reef fold auth xai login']],
 	] as const)(
 		'resolves %s + %s to its provider-specific setup recipe',
 		(agent, provider, providerName, setupCommands) => {

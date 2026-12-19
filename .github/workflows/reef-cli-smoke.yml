@@ -1,0 +1,103 @@
+# Runs the published Reef CLI binaries on real Linux and Windows runners.
+# Reef CLI releases are cross-built; this job is the first runtime check on each platform.
+# It never completes a sign-in: login is stopped at the device-code prompt and the code is redacted.
+name: Reef CLI smoke test
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to test
+        required: true
+        default: cli-v0.40.0-reef.2
+  push:
+    branches: [claude/reef-cli-smoke]
+    paths: [.github/workflows/reef-cli-smoke.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    if: github.event_name != 'release' || startsWith(github.event.release.tag_name, 'cli-v')
+    name: ${{ matrix.asset }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            asset: reef-linux-x64
+            bin: reef
+          - os: windows-latest
+            asset: reef-win32-x64.exe
+            bin: reef.exe
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag || 'cli-v0.40.0-reef.2' }}
+      ASSET: ${{ matrix.asset }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Download release asset and checksums
+        run: |
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir dl \
+            --pattern "$ASSET" --pattern SHA256SUMS
+          ls -l dl
+
+      - name: Verify checksum
+        working-directory: dl
+        run: grep "  $ASSET\$" SHA256SUMS | sha256sum -c -
+
+      - name: Install to a PATH directory
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          cp "dl/$ASSET" "$RUNNER_TEMP/bin/${{ matrix.bin }}"
+          chmod +x "$RUNNER_TEMP/bin/${{ matrix.bin }}"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - name: Installer script (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          if gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir dl --pattern install-reef.sh; then
+            REEF_BIN_DIR="$RUNNER_TEMP/installer-bin" sh dl/install-reef.sh
+            "$RUNNER_TEMP/installer-bin/reef" --version
+          else
+            echo "No install-reef.sh on $TAG; skipping"
+          fi
+
+      - name: Version and help
+        run: |
+          version=$(reef --version)
+          echo "reef --version: $version"
+          test -n "$version"
+          reef --help | tee help.txt
+          grep -q "daemon" help.txt
+
+      - name: Daemon refuses to start without login
+        run: |
+          out=$(timeout 60 reef daemon launch </dev/null 2>&1) && status=0 || status=$?
+          echo "$out"
+          echo "exit=$status"
+          grep -q "Not logged in" <<<"$out"
+
+      - name: Daemon loads and checks its identity
+        # A dummy token takes the daemon past auth into identity loading, with no network call.
+        run: |
+          out=$(timeout 60 reef daemon launch --token smoke-invalid-token </dev/null 2>&1) && status=0 || status=$?
+          echo "$out"
+          echo "exit=$status"
+          grep -q "Failed to load daemon identity" <<<"$out"
+
+      - name: Login reaches the device-code prompt
+        run: |
+          out=$(timeout 20 reef login </dev/null 2>&1) && status=0 || status=$?
+          redacted=$(sed -E 's/(user_code=|code: )[A-Za-z0-9-]+/\1<redacted>/g' <<<"$out")
+          echo "$redacted"
+          echo "exit=$status"
+          grep -q "Open this URL" <<<"$out"
+          echo "verification host: $(grep -oE 'https://[^/ ]+' <<<"$out" | head -1)"

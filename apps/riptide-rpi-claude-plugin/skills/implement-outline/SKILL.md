@@ -53,12 +53,16 @@ IMPORTANT — keep your prompt short. The implementer agent will read the docume
 
 ### 2. Report to Human
 
+If the repo uses roborev, first follow "Handle open reviews" in `{SKILLBASE}/references/roborev.md` for the commits of earlier phases.
+
 After the implementer agent completes, summarize the phase:
 ```
 ## Phase [N] Complete
 
 **What was done:**
 - [Brief summary of changes]
+
+**Background review:** [only if the repo uses roborev: reviews fixed, rebutted, or still waiting]
 
 **Manual verification needed:**
 - [List manual checks from the outline's Validation section]
@@ -127,8 +131,9 @@ Workflow checklist:
 When ALL phases are complete and verified:
 
 1. Commit the final changes
-2. Read the final output template:
+2. If the repo uses roborev, follow "Handle open reviews" in `{SKILLBASE}/references/roborev.md`
+3. Read the final output template:
 
 `Read({SKILLBASE}/references/implement_outline_final_answer.md)`
 
-3. Respond following the template exactly. Do not include a summary or other information.
+4. Respond following the template exactly. Do not include a summary or other information.

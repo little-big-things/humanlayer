@@ -38,6 +38,7 @@ Run any automated verification that the implementer agent may have missed or tha
 - Test suites
 - Linting/formatting checks
 - Any other automated verification mentioned in the plan
+- Background code review, if the repo uses roborev: follow "Handle open reviews" in `{SKILLBASE}/references/roborev.md` for the commits of earlier phases
 
 ### 4. Report to Human
 Provide a clear summary of the phase completion:
@@ -49,6 +50,7 @@ Provide a clear summary of the phase completion:
 
 **Automated verification results:**
 - [Results of automated checks you performed]
+- [roborev, only if the repo uses it: reviews fixed, rebutted, or still waiting]
 
 **Manual verification required:**
 - [List manual checks the human needs to perform]
@@ -108,11 +110,12 @@ Workflow checklist:
 When ALL phases are complete and verified (all checkboxes marked, all automated tests pass):
 
 1. Commit the final changes
-2. Read the final output template:
+2. If the repo uses roborev, follow "Handle open reviews" in `{SKILLBASE}/references/roborev.md`
+3. Read the final output template:
 
 `Read({SKILLBASE}/references/implement_plan_final_answer.md)`
 
-3. Respond following the template exactly. Do not include a summary or other information.
+4. Respond following the template exactly. Do not include a summary or other information.
 
 ## Getting Started
 

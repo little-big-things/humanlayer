@@ -271,6 +271,20 @@ its tmux session, or the shared Caddy to free a port; another agent may be using
 test-it-locally skill's devstack reference for how to check what Caddy is serving.
 </important>
 
+## Code review (roborev)
+
+roborev reviews every commit in this repo in the background. The reviewer never comes from the model family that wrote the code: Claude writes most Reef code, so Codex reviews (Gemini as backup). Settings: `.roborev.toml`. Review rules: `REVIEW.md`. Docs: `apps/docs/guide/roborev.md`, `apps/docs/explanation/continuous-review.md`, `apps/docs/reference/roborev-config.md`.
+
+<important if="you finished an implementation phase, are about to open or update a PR, or the user asks about review findings">
+- `roborev job list --open` lists open reviews; `roborev job show --job <id>` reads one.
+- Fix real findings in a new commit, then `roborev job comment <id> -m "<what you changed>" --close`.
+- If a finding is wrong, say why with `roborev job comment <id> --rebuttal --finding "<excerpt>" -m "<reason>"`. Do not just close it.
+- Reviews are batched (5 commits or 3 minutes quiet), so the latest commits may not be reviewed yet. `roborev status` shows the queue.
+- Before you open or mark a PR ready: push (the pre-push hook queues any waiting commits), run `roborev job wait` to wait for the review of HEAD, then handle every review in `roborev job list --open`. Mention any rebutted findings in the PR description.
+- If you are a CodeLayer or Fold session on a Codex model, the automatic reviews are self-reviews. Also run `roborev review --branch --agent claude-code --wait` before the PR.
+- Never add `[skip review]` to a commit message, and never run `roborev refine`, `roborev fix --open`, or `roborev init`, unless the user asks. `roborev init` inside a session can overwrite Reef's hooks (the folder `git config core.hooksPath` shows in a session).
+</important>
+
 ## UI copy
 
 <important if="you are writing or changing any user-visible string: button, menu item, dialog, toast, banner, empty state, placeholder, helper text, tooltip, aria-label, status label, or error message">

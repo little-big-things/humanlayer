@@ -47,6 +47,7 @@ export default defineConfig({
 				items: [
 					{ text: 'Choose and run a workflow', link: '/guide/skills-workflows' },
 					{ text: 'Set up a workspace', link: '/guide/workspaces' },
+					{ text: 'Review every commit with roborev', link: '/guide/roborev' },
 					{ text: 'Run sessions in automations', link: '/guide/automation-sessions' },
 					{ text: 'Run a remote daemon', link: '/guide/remote-daemons' },
 					{ text: 'Use remote hosts only', link: '/guide/local-daemon' },
@@ -63,6 +64,7 @@ export default defineConfig({
 				text: 'Explanation',
 				items: [
 					{ text: 'How workflow phases fit together', link: '/explanation/workflow-phases' },
+					{ text: 'How continuous review works', link: '/explanation/continuous-review' },
 					{ text: 'How HumanLayer tasks work', link: '/explanation/tasks' },
 					{ text: 'How workspace configuration works', link: '/explanation/workspace-model' },
 					{ text: 'How remote daemons work', link: '/explanation/remote-daemons' },
@@ -75,6 +77,7 @@ export default defineConfig({
 					{ text: 'Sub-agent models and effort', link: '/reference/subagent-models' },
 					{ text: 'System prompt additions', link: '/reference/system-prompt-additions' },
 					{ text: 'Workspace config', link: '/reference/workspace-config' },
+					{ text: 'roborev config', link: '/reference/roborev-config' },
 				],
 			},
 			{

@@ -24,6 +24,9 @@ isolate_reviews = true
 review_min_severity = "medium"
 fix_min_severity = "medium"
 refine_min_severity = "medium"
+# Under Reef this also needs the global setting
+# (roborev config set auto_close_passing_reviews true --global): roborev reads
+# it from the main checkout's working tree, which Reef keeps empty.
 auto_close_passing_reviews = true
 
 # RPI implementation commits arrive in bursts. Review a burst as one range:

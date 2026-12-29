@@ -59,7 +59,13 @@ roborev config set default_backup_agent gemini --global
 | `review_min_severity` | `"medium"` | Findings at `medium`, `high`, or `critical` fail a review. `low` findings are reported but do not fail it. |
 | `fix_min_severity` | `"medium"` | `roborev fix` skips `low` findings. |
 | `refine_min_severity` | `"medium"` | `roborev refine` skips `low` findings. |
-| `auto_close_passing_reviews` | `true` | Reviews that pass close at once. Failed reviews stay open. |
+| `auto_close_passing_reviews` | `true` | Reviews that pass close at once. Failed reviews stay open. Also set it globally: see the note below. |
+
+The daemon reads `auto_close_passing_reviews` from the `.roborev.toml` in the main checkout's working tree. Reef keeps that checkout empty and runs every task in its own worktree, so the repository value is never found. Set it in the global config too:
+
+```bash
+roborev config set auto_close_passing_reviews true --global
+```
 
 ### When reviews run
 

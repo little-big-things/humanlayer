@@ -108,6 +108,19 @@ roborev review --branch --agent claude-code --wait
 
 The automatic Codex reviews on that branch still run. Give their findings less weight, because they share the author's blind spots.
 
+## Set the machine defaults
+
+Some settings also need to be in roborev's global config, `~/.roborev/config.toml`. Set them once on each machine:
+
+```bash
+roborev config set default_agent codex --global
+roborev config set default_backup_agent gemini --global
+roborev config set auto_close_passing_reviews true --global
+```
+
+- The two agent settings cover repositories that have no `.roborev.toml` of their own, so Claude does not review Claude-written code there.
+- Reef keeps the main checkout of a repository empty and runs every task in its own worktree. roborev reads `auto_close_passing_reviews` from that main checkout, so the repository value is never found. The global value makes passing reviews close.
+
 ## Check the setup
 
 ```bash

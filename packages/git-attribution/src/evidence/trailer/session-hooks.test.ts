@@ -749,6 +749,28 @@ describe('env-hosted session hooks', () => {
 			expect(parseSessionFromTrailer(await bodyOf(worktree, 'HEAD'))).toBe(OTHER_SESSION_ID)
 			expect(parseSessionFromTrailer(await bodyOf(repo, 'HEAD'))).toBe(SESSION_ID)
 		})
+
+		// Without core.hooksPath, git runs a linked worktree's hooks from the COMMON dir's hooks/
+		// (worktrees share them). --absolute-git-dir points at .git/worktrees/<name>, which has no
+		// hooks/, so forwarding from there silently skipped every repo hook for agent commits.
+		it('forwards the SHARED repo hooks from a linked worktree — post-commit and the chained prepare-commit-msg', async () => {
+			const repo = await makeRepo()
+			const worktree = join(repo, '..', `wt-${process.pid}-c`)
+			await git(repo, ['worktree', 'add', '-q', worktree, '-b', 'feature3'])
+			tempDirs.push(worktree)
+			const postCommitRan = join(repo, '..', `wt-${process.pid}-post-commit-ran`)
+			const prepareRan = join(repo, '..', `wt-${process.pid}-prepare-ran`)
+			tempDirs.push(postCommitRan, prepareRan)
+			await writeSentinelHook(join(repo, '.git', 'hooks', 'post-commit'), postCommitRan)
+			await writeSentinelHook(join(repo, '.git', 'hooks', 'prepare-commit-msg'), prepareRan)
+
+			await armFor(repo, SESSION_ID)
+			await commit(worktree, 'shared.txt', 'worktree work', sessionEnv(SESSION_ID))
+
+			expect(await fileExists(postCommitRan)).toBe(true)
+			expect(await fileExists(prepareRan)).toBe(true)
+			expect(parseSessionFromTrailer(await bodyOf(worktree, 'HEAD'))).toBe(SESSION_ID)
+		})
 	})
 
 	describe('degrading instead of failing the commit', () => {

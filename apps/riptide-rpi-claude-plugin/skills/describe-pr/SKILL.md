@@ -17,7 +17,9 @@ Create or update the pull request for the current task with a concise descriptio
    - If `gh` is missing or signed out, stop and tell the user. Do not work around it.
    - Check the current branch for a PR with `gh pr view --json url,number,title,state,baseRefName,headRefName 2>/dev/null`.
    - If no PR exists, inspect `git status --short --branch` and the commits on the current branch.
-   - Commit task-related changes when needed, push the branch with an upstream, and create a PR for it. Follow the repository's git safety protocol.
+   - Commit task-related changes when needed and push the branch with an upstream. Follow the repository's git safety protocol.
+   - If the repo uses roborev, run the "Gate before a pull request" in `{SKILLBASE}/references/roborev.md` now, after the push and before you create or update the PR. Fix real findings, push, and run the gate again until no review is open.
+   - If no PR exists, create one for the branch.
    - Ask the user to select a PR only when the current branch has no relevant work and there is no safe current-branch PR to create.
 
 3. Gather only the context needed to explain the change:
@@ -28,7 +30,7 @@ Create or update the pull request for the current task with a concise descriptio
 
 4. Write the PR description using the template:
    - Keep **Why the change** to exactly one sentence.
-   - Keep **Special things to note** to 1-3 bullets. Prioritize reviewer warnings, migrations, compatibility constraints, deliberate omissions, or surprising decisions. Write `- None.` when there are no special considerations.
+   - Keep **Special things to note** to 1-3 bullets. Prioritize reviewer warnings, migrations, compatibility constraints, deliberate omissions, or surprising decisions. A roborev finding you rebutted counts as a reviewer warning. Write `- None.` when there are no special considerations.
    - Make **Change outline** a compact, `/show-me`-inspired structural view rather than prose or a file-by-file changelog.
    - Include only the views that help explain this PR:
      - SQL table and endpoint contract changes, plus pseudocode for business logic.

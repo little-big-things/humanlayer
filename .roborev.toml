@@ -1,0 +1,48 @@
+# roborev: background code review for every commit in this repo.
+# Guide:       apps/docs/guide/roborev.md
+# Explanation: apps/docs/explanation/continuous-review.md
+# Reference:   apps/docs/reference/roborev-config.md
+#
+# The rule: the reviewer never comes from the model family that wrote the
+# code, so it does not share the author's blind spots.
+#
+# roborev picks one reviewer per repo, not per commit. Codex is right for
+# work written by Claude, which is most Reef sessions. For a branch written by
+# CodeLayer or Fold on Codex, run a Claude review before the PR:
+#   roborev review --branch --agent claude-code --wait
+
+# Reviewer. Codex reviews, fixes, and refines. Gemini takes over when Codex is
+# rate limited or fails. Claude is deliberately not in this chain.
+agent = "codex"
+backup_agent = "gemini"
+
+# Review in a daemon-owned checkout, so Reef can delete a task worktree while
+# a review still runs.
+isolate_reviews = true
+
+# Low findings are still reported, but only medium and above fail a review.
+review_min_severity = "medium"
+fix_min_severity = "medium"
+refine_min_severity = "medium"
+auto_close_passing_reviews = true
+
+# RPI implementation commits arrive in bursts. Review a burst as one range:
+# after 5 commits, or 3 minutes after the last commit, whichever comes first.
+# The pre-push hook reviews any pending commits before a push.
+post_commit_batch_size = 5
+post_commit_quiet_period = "3m"
+
+# Generated files. Lockfiles are already excluded by roborev.
+exclude_patterns = [
+  "packages/db/drizzle/meta/",
+  "*.gen.ts",
+  "packages/ui/src/vscode-themes/generated/",
+]
+
+# Put this in a commit message to skip its automatic review.
+excluded_commit_patterns = ["[skip review]"]
+
+# Review rules live in REVIEW.md at the repo root, so roborev and Claude Code's
+# code review share one file. Leave review_guidelines unset: a non-empty value
+# here would replace REVIEW.md. roborev reads REVIEW.md from main for commit
+# reviews, so a branch cannot change the rules its own review runs under.

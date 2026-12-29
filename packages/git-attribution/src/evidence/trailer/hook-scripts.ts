@@ -36,10 +36,13 @@ NAME=$(basename -- "$0")
 	// would silently skip every repo hook, vetoes included, for agent commits only.
 	// `--show-scope` predates our git floor (2.26 < 2.31). A relative value (husky's `.husky`)
 	// needs no absolutizing: git runs hooks with cwd at the worktree top level.
+	// The fallback is the COMMON dir, not --absolute-git-dir: git runs a linked worktree's hooks
+	// from the shared $GIT_COMMON_DIR/hooks, and .git/worktrees/<name> has no hooks/ of its own.
+	// (--path-format arrived in git 2.31, our floor.)
 	`REAL_HOOKS=$(git config --show-scope --get-all core.hooksPath 2>/dev/null | grep -v '^command' | tail -1 | cut -f2-)
 if [ -z "$REAL_HOOKS" ]; then
-	GIT_DIR_PATH=$(git rev-parse --absolute-git-dir 2>/dev/null) || exit 0
-	REAL_HOOKS="$GIT_DIR_PATH/hooks"
+	GIT_COMMON_PATH=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null) || exit 0
+	REAL_HOOKS="$GIT_COMMON_PATH/hooks"
 fi
 ` +
 	// exec passthrough: argv, stdin, veto and exit code reach the repo's hook untouched.
@@ -63,10 +66,10 @@ set -u
 `
 
 // hooks-path mode shadows the repo's own prepare-commit-msg, so that entry must run it manually
-// first — argv and veto intact, resolved at runtime like the trampolines.
+// first — argv and veto intact, resolved at runtime like the trampolines (common dir included).
 const CHAIN_REPO_HOOK = `REAL_HOOKS=$(git config --show-scope --get-all core.hooksPath 2>/dev/null | grep -v '^command' | tail -1 | cut -f2-)
 if [ -z "$REAL_HOOKS" ]; then
-	CHAIN_GIT_DIR=$(git rev-parse --absolute-git-dir 2>/dev/null) && REAL_HOOKS="$CHAIN_GIT_DIR/hooks"
+	CHAIN_GIT_DIR=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null) && REAL_HOOKS="$CHAIN_GIT_DIR/hooks"
 fi
 if [ -n "$REAL_HOOKS" ] && [ -x "$REAL_HOOKS/prepare-commit-msg" ]; then
 	"$REAL_HOOKS/prepare-commit-msg" "$@" || exit $?

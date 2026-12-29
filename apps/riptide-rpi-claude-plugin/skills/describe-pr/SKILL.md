@@ -17,9 +17,10 @@ Create or update the pull request for the current task with a concise descriptio
    - If `gh` is missing or signed out, stop and tell the user. Do not work around it.
    - Check the current branch for a PR with `gh pr view --json url,number,title,state,baseRefName,headRefName 2>/dev/null`.
    - If no PR exists, inspect `git status --short --branch` and the commits on the current branch.
-   - Commit task-related changes when needed, push the branch with an upstream, and create a PR for it. Follow the repository's git safety protocol.
+   - Commit task-related changes when needed and push the branch with an upstream. Follow the repository's git safety protocol.
+   - If the repo uses roborev, run the "Gate before a pull request" in `{SKILLBASE}/references/roborev.md` now, after the push and before you create or update the PR. Fix real findings, push, and run the gate again until no review is open.
+   - If no PR exists, create one for the branch.
    - Ask the user to select a PR only when the current branch has no relevant work and there is no safe current-branch PR to create.
-   - If the repo uses roborev, run the "Gate before a pull request" in `{SKILLBASE}/references/roborev.md` after pushing. Fix real findings and push again before you write the description.
 
 3. Gather only the context needed to explain the change:
    - Read the ticket and any relevant task artifacts.

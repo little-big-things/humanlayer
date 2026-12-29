@@ -11,6 +11,8 @@ You need:
 - A repository that you run Reef tasks in.
 - The Codex CLI, signed in. Codex is the reviewer. Run `codex login status` to check.
 - Optional: the Gemini CLI, signed in. Gemini is the backup reviewer when Codex is rate limited.
+- With git older than 2.42 (Apple's git is 2.39): the `git-lfs` command, from `brew install git-lfs`. roborev's review checkouts need it on old git, even in a repository without LFS files.
+- `jq`, for the gate that waits for reviews before a pull request.
 
 The rule: the reviewer never comes from the model family that wrote the code. Most Reef sessions write with Claude, so Codex reviews. A reviewer from a different model family finds more of the author's mistakes.
 
@@ -167,6 +169,26 @@ roborev job comment 42 --rebuttal \
 
 Do not run `roborev refine` on Reef branches yet. It loops fix and re-review with full tool access and no sandbox. Use it only when you have read its [auto-fix guide](https://roborev.io/docs/guides/auto-fixing/) and trust the reviews in this repository.
 
+## Where review fits in an RPI task
+
+The RPI skills handle roborev on their own in any repository that has a `.roborev.toml`:
+
+- **`rpi:implement-plan` and `rpi:implement-outline`** read and handle open reviews for earlier phases before each phase report, and again after the last phase. The phase report says which findings were fixed, which were rebutted, and which reviews are still waiting.
+- **`rpi:describe-pr`** pushes the branch, waits for every queued and running review, and handles the open ones before it writes the pull request description. A finding the agent rebutted goes under "Special things to note".
+
+The shared instructions are in `apps/riptide-rpi-claude-plugin/skills/implement-plan/references/roborev.md`.
+
+To run the same gate by hand before a pull request:
+
+```bash
+git push
+ids=$(roborev job list --json | jq -r '.[] | select(.status=="queued" or .status=="running") | .id')
+[ -z "$ids" ] || roborev job wait --job $ids
+roborev job list --open
+```
+
+`roborev job wait` with no arguments looks for a review of HEAD alone, so it does not find a batched review that covers a range of commits.
+
 ## Skip a review
 
 Put `[skip review]` in the commit message:
@@ -195,6 +217,7 @@ To stop roborev everywhere, stop the daemon with `roborev daemon stop`. To pause
 - **Reviews ignore the rules in `REVIEW.md`.** The rules come from the default branch. Merge your change to `REVIEW.md`. To see what the reviewer was told, run `roborev job show --prompt 42`.
 - **Reef's commit trailer is missing.** Something overwrote a hook in Reef's hooks folder. Start a new Reef session: Reef rewrites any changed hook in that folder each time it starts a session. Then run `roborev init` from a normal terminal so roborev's hooks go in the repository's own hooks folder.
 - **Codex is rate limited.** Gemini takes over when `backup_agent = "gemini"` is set and Gemini is signed in. Run `roborev doctor` to check.
+- **A review fails at once with `git lfs unavailable`.** With git older than 2.42 (Apple's git is 2.39), roborev cannot check the global attributes file, so it assumes the repository might use Git LFS. Install the command with `brew install git-lfs`. You do not need to run `git lfs install`. Then review the commits again with `roborev review --since <sha> --wait`.
 - **Reef cannot delete a task worktree.** Set `isolate_reviews = true`. Without it, the review agent runs inside the worktree.
 - **A review flags something that the repository allows.** Add a line under "Do not flag" in `REVIEW.md` and merge it.
 - **Anything else.** Run `roborev doctor`. It names the failing part and the fix.
